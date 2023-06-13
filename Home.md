@@ -11,6 +11,9 @@ Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE.
 * `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and related quirks
 * `dom` (selector, layers, update) -- parse HTML tags to depth
+    |flat-grade|deep-grade|output types|add|
+    |--|--|--|--|
+    |`NodeIterator::data-idx`|`struct::mat`|`atlas::box`|`transforms::InstancedMesh`|
 * `loader` (file, dummy) -- wrapper for THREE.FileLoader and THREE.SVGLoader
 * `old` (selector) -- disposes of THREE group
 * `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
