@@ -5,7 +5,7 @@ Add DOM elements to the scene based upon tag, structure, and view settings.
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
-* `box` (rect, opts) -- transfers element properties and type into THREE.
+* `box` (rect, opts) -- transfers element properties and type into THREE
 * `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and quirks. Traverse ancestors' css transform matrix (rotation, scale).
 * `dom` (selector, layers, update) -- parse HTML tags to depth
     |flat-grade|deep-grade|output types|add|
@@ -34,7 +34,7 @@ Criteria to filter DOM nodes.
 * `index` -- count runs of `mpos.dom`
 * `native` -- `['.native', …]` DOM selectors for CSS3D interactive
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
-* `poster` -- `['.poster', …]` DOM selectors to draw texture atlas
+* `poster` -- `['.poster', …]` DOM selectors to draw texture atlas shader
 
 ### `.ux`
 User-experience utilities.
