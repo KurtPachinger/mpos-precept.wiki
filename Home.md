@@ -1,15 +1,12 @@
 Welcome to the mpos-precept wiki!
 
-## Overview
-In-progress...
-
 ## `mpos`
 Add DOM elements to the scene based upon tag, structure, and view settings.
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE.
-* `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and related quirks
+* `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and quirks. Traverse ancestors' css transform matrix (rotation, scale).
 * `dom` (selector, layers, update) -- parse HTML tags to depth
     |flat-grade|deep-grade|output types|add|
     |--|--|--|--|
@@ -64,3 +61,35 @@ Variables commonly referenced.
 * `rendererCSS` -- DOM elements interactive
 * `resize` -- throttle SetTimeout
 * `scene` -- THREE.Scene
+
+## reference
+### precept selector
+* `allow` whitelist -- `.allow, div, main, section, article, nav, header, footer, aside, tbody, tr, th, td, li, ul, ol, menu, figure, address`
+* `block` blacklist -- `.block, canvas[data-engine~='three.js'], head, style, script, link, meta, applet, param, map, br, wbr, template`
+* `native` CSS3DRenderer -- `.native, a, iframe, frame, embed, object, svg, table, details, form, dialog, video, audio[controls]`
+* `poster` html-to-image -- `.poster, canvas, picture, img, h1, h2, h3, h4, h5, h6, p, ul, ol, th, td, caption, dt, dd`
+* `native3d` environment -- `model-viewer, a-scene, babylon, three-d-viewer, #stl_cont, #root, .sketchfab-embed-wrapper, StandardReality`
+
+### mat types
+* `self` -- 
+* `child` -- 
+* `native` -- 
+* `poster` -- 
+* `loader` -- 
+
+### grade
+
+* `atlas` -- count of `rect.mat.poster`
+* `canvas` -- global canvas
+* `cells` -- sqrt of half `maxEls`
+* `group` -- THREE.Group
+* `index` -- which run
+* `maxEls` -- length of selector children
+* `maxRes` -- `cells * minRes` or `16_384`
+* `minEls` -- count `inPolar`
+* `minRes` -- pow ( `fov` / `fov.max` ) * 128
+* `ray` -- array of select InstancedMesh instanceId from `rects` index
+* `rects` -- `{ atlas, el, css, inPolar, mat, x, y, z }`
+* `sX` -- window.scrollX
+* `sY` -- window.scrolly
+* `txt` -- array of #text nodes that were wrapped
