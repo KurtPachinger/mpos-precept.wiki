@@ -30,7 +30,7 @@ Criteria to filter DOM nodes.
 * `inPolar` (node, control) -- returns node visibility, to compare with threshold `.var.opt.inPolar`
   |false|true|1|2|3|4|
   |--|--|--|--|--|--|
-  |empty,control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
+  |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
 * `index` -- count runs of `mpos.dom`
 * `native` -- `['.native', …]` DOM selectors for CSS3D interactive
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
