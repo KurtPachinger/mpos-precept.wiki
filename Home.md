@@ -59,7 +59,7 @@ Variables commonly referenced.
 * `raycaster` -- THREE.Raycaster
 * `renderer` -- DOM elements
 * `rendererCSS` -- DOM elements interactive
-* `resize` -- throttle SetTimeout
+* `resize` -- throttle setTimeout
 * `scene` -- THREE.Scene
 
 ## reference
