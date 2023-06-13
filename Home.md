@@ -90,7 +90,7 @@ Accumulate process data.
 * `maxRes` -- `cells * minRes` or `16_384`
 * `minEls` -- count `inPolar`
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
-* `ray` -- array of select InstancedMesh instanceId from `rects` index
+* `ray` -- array index from `rects` to get limited Instanced Mesh `instanceId` 
 * `rects` -- array of `{ atlas, el, css, inPolar, mat, x, y, z }`
 * `sX` -- scrollX
 * `sY` -- scrollY
