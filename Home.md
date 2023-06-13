@@ -5,7 +5,8 @@ In-progress...
 
 ## `mpos`
 
-### `.add` - adding elements
+### `.add`
+Add DOM elements to the scene based upon tag, structure, and view settings.
 * `box` (rect, opts) -- transfers element properties and type into THREE.
 * `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and related quirks
 * `dom` (selector, layers, update) -- parse HTML tags to depth
@@ -14,11 +15,14 @@ In-progress...
 * `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
 * `src` (el, url, attr) -- sets src
 
-### `.gen` (num, selector) -- create dummy HTML test layout
+### `.gen` (num, selector)
+Create dummy HTML test layout.
 
-### `.init` () -- initialize THREE
+### `.init` ()
+Initialize THREE.
 
-### `.precept` -- criteria to filter DOM nodes
+### `.precept`
+Criteria to filter DOM nodes.
 * `allow` -- `['.allow', ...]` DOM selectors for depth and hierarchy
 * `block` -- `['.block', ...]` DOM selectors to blacklist unsafe elements
 * `canvas` -- atlas uses this globally
@@ -31,14 +35,16 @@ In-progress...
 * `native3d` -- `[...]` DOM selectors stub for other 3D scenes
 * `poster` -- `['.poster', ...]` DOM selectors to render texture atlas
 
-### `.ux` -- user experience utility
+### `.ux`
+User-experience utilities.
 * `event` -- handles CSS3D pointerdown and input
 * `observer` -- IntersectionObserver for elements outside of `inPolar` threshold
 * `raycast` -- finds DOM element from THREE scene, and highlights atlas
 * `render` -- renders one step
 * `resize` -- throttle resize
 
-### `.var` -- variables commonly referenced
+### `.var` 
+Variables commonly referenced.
 * `camera` -- THREE.PerspectiveCamera
 * `carot` -- Indicates location of raycast element on atlas. Color represents visibility in regard to inPolar.
 * `controls` -- THREE.MapControls
