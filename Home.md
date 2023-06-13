@@ -34,7 +34,7 @@ Criteria to filter DOM nodes.
 * `index` -- count runs of `mpos.dom`
 * `native` -- `['.native', …]` DOM selectors for CSS3D interactive
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
-* `poster` -- `['.poster', …]` DOM selectors to draw texture atlas shader
+* `poster` -- `['.poster', …]` DOM selectors to draw texture atlas
 
 ### `.ux`
 User-experience utilities.
