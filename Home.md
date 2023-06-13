@@ -89,7 +89,7 @@ Variables commonly referenced.
 * `minEls` -- count `inPolar`
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
 * `ray` -- array of select InstancedMesh instanceId from `rects` index
-* `rects` -- `{ atlas, el, css, inPolar, mat, x, y, z }`
+* `rects` -- array of `{ atlas, el, css, inPolar, mat, x, y, z }`
 * `sX` -- scrollX
 * `sY` -- scrollY
 * `txt` -- array of #text nodes that were wrapped
