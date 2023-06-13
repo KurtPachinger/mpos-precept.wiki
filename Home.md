@@ -64,21 +64,23 @@ Variables commonly referenced.
 
 ## reference
 ### precept selector
+Structure depth is determined by a hierarchy of semantics, children, and settings.
 * `allow` whitelist -- `.allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
 * `block` blacklist -- `.block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template`
 * `native` CSS3DRenderer -- `.native,a,iframe,frame,embed,object,svg,table,details,form,dialog,video,audio[controls]`
 * `poster` html-to-image -- `.poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,root`
 * `native3d` environment -- `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
 
-### mat types
-* `self` -- 
-* `child` -- 
-* `native` -- 
-* `poster` -- 
-* `loader` -- 
+### rect mat types
+Media treatment is determined by tag name, manual class, and settings.
+* `self` -- generic
+* `child` -- generic
+* `native` -- CSS3D
+* `poster` -- toSVG
+* `loader` -- SVGLoader
 
 ### grade
-
+Accumulate process data.
 * `atlas` -- count of `rect.mat.poster`
 * `canvas` -- global canvas
 * `cells` -- sqrt of half `maxEls`
