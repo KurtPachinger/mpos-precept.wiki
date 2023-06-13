@@ -90,6 +90,6 @@ Variables commonly referenced.
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
 * `ray` -- array of select InstancedMesh instanceId from `rects` index
 * `rects` -- `{ atlas, el, css, inPolar, mat, x, y, z }`
-* `sX` -- window.scrollX
-* `sY` -- window.scrolly
+* `sX` -- scrollX
+* `sY` -- scrollY
 * `txt` -- array of #text nodes that were wrapped
