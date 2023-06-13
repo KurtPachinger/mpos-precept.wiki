@@ -81,7 +81,7 @@ Media treatment is determined by tag name, manual class, and settings.
 
 ### grade
 Accumulate process data.
-* `atlas` -- count of `rect.mat.poster`
+* `atlas` -- count of `mat` type `poster`
 * `canvas` -- global canvas
 * `cells` -- sqrt of half `maxEls`
 * `group` -- THREE.Group
