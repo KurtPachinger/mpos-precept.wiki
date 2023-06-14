@@ -1,7 +1,7 @@
 Welcome to the mpos-precept wiki!
 
 ## `mpos`
-Add DOM elements to the scene based upon tag, structure, and view settings.
+Add DOM elements to the scene based upon tag, tree, and view settings.
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
@@ -72,7 +72,7 @@ Structure depth is determined by a hierarchy of semantics, children, and setting
 * `native3d` environment -- `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
 
 ### rect mat types
-Media treatment is determined by tag name, manual class, and settings.
+Media treatment is determined by tag, manual class, and settings.
 * `self` -- generic
 * `child` -- generic
 * `native` -- CSS3D
