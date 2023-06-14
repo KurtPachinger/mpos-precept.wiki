@@ -1,7 +1,7 @@
 Welcome to the mpos-precept wiki!
 
 ## `mpos`
-Add DOM elements to the scene based upon tag, tree, and view settings.
+Add DOM elements to the scene based upon tag, tree, and settings.
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
