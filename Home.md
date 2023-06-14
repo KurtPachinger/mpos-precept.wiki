@@ -6,7 +6,7 @@ Add DOM elements to the scene based upon tag, structure, and view settings.
 ### `.add`
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE
-* `css` (el, traverse, unset) -- toggle `.unset` class during creation of `box` matrix, and quirks. Traverse ancestors' css transform matrix (rotation, scale).
+* `css` (el, traverse, unset) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix.
 * `dom` (selector, layers, update) -- parse HTML tags to depth
     |flat-grade|deep-grade|output types|add|
     |--|--|--|--|
