@@ -1,4 +1,4 @@
-Welcome to the mpos-precept wiki!
+Welcome to the (_in-progress_) mpos-precept wiki!
 
 ## `mpos`
 Add DOM elements to the scene based upon tag, tree, and settings.
@@ -85,10 +85,10 @@ Accumulate process data.
 * `canvas` -- global canvas
 * `cells` -- sqrt of half `maxEls`
 * `group` -- THREE.Group
+* `inPolar` -- count of elements at or above threshold
 * `index` -- which run
 * `maxEls` -- length of selector children
 * `maxRes` -- `cells * minRes` or `16_384`
-* `minEls` -- count `inPolar`
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
 * `ray` -- array index from `rects` to filter Instanced Mesh `instanceId` 
 * `rects` -- array of `{ atlas, el, css, inPolar, mat, x, y, z }`
