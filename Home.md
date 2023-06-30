@@ -38,28 +38,31 @@ Criteria to filter DOM nodes.
 
 ### `.ux`
 User-experience utilities.
-* `event` -- handle CSS3D pointerdown and form input
-* `observer` -- IntersectionObserver for elements which exceed `inPolar` threshold
-* `raycast` -- find DOM element in THREE scene, and highlight atlas
-* `render` -- render one step
-* `resize` -- throttle resize
+* `event` (e) -- handle CSS3D pointerdown and form input
+* `observer` -- IntersectionObserver will `update` elements which exceed `inPolar` threshold
+* `raycast` (e) -- find DOM element in THREE scene, and highlight atlas
+* `reflow` (e) -- lazily enqueue events to `update`, such as resize or scroll
+* `render` -- tick a step
+
 
 ### `.var` 
 Variables commonly referenced.
 * `camera` -- THREE.PerspectiveCamera
 * `carot` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
 * `controls` -- THREE.MapControls
+* `cv` -- `true` once OpenCV was injected by class `.mp-loader` 
 * `fov` -- `{ w, h, z, max }` viewport, offset, and baseline relative unit
 * `geo` -- THREE.BoxGeometry
 * `group` -- output from DOM selector
 * `mat` -- THREE.Material for sides, cloned for front
 * `mat_line` -- THREE.Material for back
+* `mat_shader` -- THREE.RAWShaderMaterial for texture atlas
 * `opt` -- `{ address, arc, depth, dispose, inPolar, selector, update() }` options for `dat.GUI`
 * `pointer` -- mouse position
 * `raycaster` -- THREE.Raycaster
+* `reflow` -- setTimeOut
 * `renderer` -- DOM elements
 * `rendererCSS` -- DOM elements interactive
-* `resize` -- throttle setTimeout
 * `scene` -- THREE.Scene
 
 ## reference
