@@ -39,7 +39,7 @@ Criteria to filter DOM nodes.
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
 * `poster` -- `['.mp-poster', …]` DOM selectors to draw texture atlas
 * `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
-* `update` (grade, dataIdx) -- process `queue` (for `atlas` or `other`), which sends `box` a `rect` and `mat` to add or update
+* `update` (grade, dataIdx) -- process `queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update (based on `mat` and `obj`)
 
 ### `.ux`
 User-experience utilities.
