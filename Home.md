@@ -5,14 +5,16 @@ Add DOM elements to the scene based upon tag, tree, and settings.
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
-* `box` (rect, opts) -- transfers element properties and type into THREE
-* `css` (el, traverse, unset) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
-* `dom` (selector, layers, update) -- parse HTML tags to depth
+* `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
+* `css` (rect, traverse) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
+* `dom` (selector, layers) -- parse HTML tags to depth
     |flat-grade|deep-grade|output types|add|
     |--|--|--|--|
     |`NodeIterator::data-idx`|`struct::mat`|`atlas::box`|`transforms::InstancedMesh`|
-* `loader` (file, dummy) -- wrapper for THREE.FileLoader and THREE.SVGLoader
-* `old` (selector) -- disposes of THREE group
+* `fit` (dummy, group) -- contain outputs
+* `loader` (rect, dummy, group) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
+* `old` (selector) -- dispose of THREE group, reset uids, release listeners
+* `opencv` (img, group, dummy) -- WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
 * `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
 * `src` (el, url, attr) -- sets src
 
@@ -24,17 +26,20 @@ Initialize THREE scene and events.
 
 ### `.precept`
 Criteria to filter DOM nodes.
-* `allow` -- `['.allow', …]` DOM selectors for depth and hierarchy
-* `block` -- `['.block', …]` DOM selectors to blacklist unsafe elements
+* `allow` -- `['.mp-allow', …]` DOM selectors for depth and hierarchy
+* `block` -- `['.mp-block', …]` DOM selectors to blacklist unsafe elements
 * `canvas` -- atlas uses this globally
 * `inPolar` (node, control) -- returns node visibility, to compare with threshold `.var.opt.inPolar`
   |false|true|1|2|3|4|
   |--|--|--|--|--|--|
   |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
 * `index` -- count runs of `mpos.dom`
-* `native` -- `['.native', …]` DOM selectors for CSS3D interactive
+* `manual` -- `['.mp-loader','.mp-native','.mp-poster']` shortcodes to pass `mat` type
+* `native` -- `['.mp-native', …]` DOM selectors for CSS3D interactive
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
-* `poster` -- `['.poster', …]` DOM selectors to draw texture atlas
+* `poster` -- `['.mp-poster', …]` DOM selectors to draw texture atlas
+* `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
+* `update` (grade, dataIdx) -- process `queue` (for `atlas` or `other`), which sends `box` a `rect` and `mat` to add or update
 
 ### `.ux`
 User-experience utilities.
