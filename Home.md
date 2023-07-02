@@ -66,8 +66,8 @@ Variables commonly referenced.
 * `pointer` -- mouse position
 * `raycaster` -- THREE.Raycaster
 * `reflow` -- setTimeout
-* `renderer` -- THREE.Scene DOM elements (poster, atlas...)
-* `rendererCSS` -- THREE.Scene DOM elements interactive (native, other...)
+* `renderer` -- THREE.Scene for `rect.mat` type (poster, atlas...)
+* `rendererCSS` -- THREE.Scene for `rect.mat` type (native, other...)
 * `scene` -- THREE.Scene
 
 ## reference
