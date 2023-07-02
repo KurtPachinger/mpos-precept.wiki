@@ -46,7 +46,7 @@ User-experience utilities.
 * `event` (e) -- handle CSS3D pointerdown and form input
 * `observer` -- IntersectionObserver will `update` elements which exceed `inPolar` threshold
 * `raycast` (e) -- find DOM element in THREE scene, and highlight atlas
-* `reflow` (e) -- lazily enqueue events to `update`, such as resize or scroll
+* `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
 * `render` -- tick a step
 
 
