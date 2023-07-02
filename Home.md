@@ -7,10 +7,10 @@ Add DOM elements to the scene based upon tag, tree, and settings.
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
 * `css` (rect, traverse) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
-* `dom` (selector, layers) -- parse HTML tags to depth
-    |flat-grade|deep-grade|output types|add|
-    |--|--|--|--|
-    |`NodeIterator::data-idx`|`struct::mat`|`atlas::box`|`transforms::InstancedMesh`|
+* `dom` (selector, layers) -- parse HTML tags to depth and update `grade`
+    |flat-grade|deep-grade|update|
+    |--|--|--|
+    |NodeIterator::idx|struct::mat|atlas/transforms::box|
 * `fit` (dummy, group) -- contain outputs
 * `loader` (rect, dummy, group) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
 * `old` (selector) -- dispose of THREE group, reset uids, release listeners
