@@ -55,7 +55,7 @@ Variables commonly referenced.
 * `camera` -- THREE.PerspectiveCamera
 * `carot` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
 * `controls` -- THREE.MapControls
-* `cv` -- `true` once OpenCV was injected by class `.mp-loader` 
+* `cv` -- `true` if OpenCV was injected by `loader` 
 * `fov` -- `{ w, h, z, max }` viewport, offset, and baseline relative unit
 * `geo` -- THREE.BoxGeometry
 * `group` -- output from DOM selector
