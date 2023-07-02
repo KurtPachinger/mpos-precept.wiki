@@ -65,7 +65,7 @@ Variables commonly referenced.
 * `opt` -- `{ address, arc, depth, dispose, inPolar, selector, update() }` options for `dat.GUI`
 * `pointer` -- mouse position
 * `raycaster` -- THREE.Raycaster
-* `reflow` -- setTimeOut
+* `reflow` -- setTimeout
 * `renderer` -- DOM elements
 * `rendererCSS` -- DOM elements interactive
 * `scene` -- THREE.Scene
