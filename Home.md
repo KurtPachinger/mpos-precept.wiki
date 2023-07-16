@@ -92,24 +92,24 @@ Media treatment is determined by tag, manual class, and settings.
 * `child` -- generic
 * `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
 * `poster` -- html-to-image, which native is coerced to for VR (key `ux`)
-* `loader` -- SVGLoader, OpenCV WASM
+* `loader` -- File, SVGLoader, OpenCV WASM
 
 ### grade
 Accumulate process data.
-* `atlas` -- count of `mat` type `poster`
+* `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
 * `canvas` -- global canvas
 * `cells` -- sqrt of half `maxEls`
-* `group` -- THREE.Group
-* `inPolar` -- count of elements at or above threshold
-* `index` -- which run
+* `group` -- THREE.Group for current selector
+* `inPolar` -- count of elements at or above view threshold
+* `index` -- count invocations of program
 * `instanced` -- THREE.InstancedMesh
 * `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
-* `maxEls` -- length of selector children
+* `maxEls` -- count of all selector children
 * `maxRes` -- `cells * minRes` or `16_384`
-* `minEls` -- current count of total nodes added, irrespective of view set by `inPolar`
+* `minEls` -- count of elements added, affected by `inPolar` and user events
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
-* `r_` -- `{ queue, atlas, other }` selection of rect elements
-* `ray` -- array index from `rects` to filter Instanced Mesh `instanceId` 
+* `r_` -- `{ queue, atlas, other }` subset of `rect` elements
+* `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
 * `rects` -- array of `{ atlas, css, el, frame, inPolar, mat, r_, ux, x, y, z }`
 * `scroll` -- `{ x, y }`
 * `txt` -- array of #text nodes that were wrapped
