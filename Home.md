@@ -6,12 +6,12 @@ Add DOM elements to the scene based upon tag, tree, and settings.
 ### `.add`
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
-* `css` (rect, traverse) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
-* `dom` (selector, layers) -- parse HTML tags to depth and update `grade`
+* `css` (rect, progress) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
+* `dom` (selector, opts) -- parse HTML tags to depth and update `grade`
     |flat-grade|deep-grade|update|
     |--|--|--|
     |NodeIterator::idx|struct::mat|atlas/transforms::box|
-* `fit` (dummy, group) -- contain outputs
+* `fit` (dummy, group, opts) -- contain outputs
 * `loader` (rect, dummy, group) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
 * `old` (selector) -- dispose of THREE group, reset uids, release listeners
 * `opencv` (img, group, dummy) -- WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
@@ -21,7 +21,7 @@ Methods to grade and transform sets of elements or properties.
 ### `.gen` (num, selector)
 Create dummy HTML layout for tests.
 
-### `.init` ()
+### `.init` (opts)
 Initialize THREE scene and events.
 
 ### `.precept`
@@ -29,6 +29,7 @@ Criteria to filter DOM nodes.
 * `allow` -- `['.mp-allow', …]` DOM selectors for depth and hierarchy
 * `block` -- `['.mp-block', …]` DOM selectors to blacklist unsafe elements
 * `canvas` -- atlas uses this globally
+* `cors` -- `['iframe','object','.yt']` DOM selectors for foreign objects, which don't draw in `html-to-image`
 * `inPolar` (node, control) -- returns node visibility, to compare with threshold `.var.opt.inPolar`
   |false|true|1|2|3|4|
   |--|--|--|--|--|--|
@@ -48,7 +49,7 @@ User-experience utilities.
 * `raycast` (e) -- find DOM element in THREE scene, and highlight atlas
 * `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
 * `render` -- tick a step
-
+* `timers` -- `{ reflow, frame }`
 
 ### `.var` 
 Variables commonly referenced.
@@ -56,12 +57,14 @@ Variables commonly referenced.
 * `carot` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
 * `controls` -- THREE.MapControls
 * `cv` -- `true` if OpenCV was injected by `loader` 
+* `events` -- `{ target, x, y, position, ux }` current element meta from `raycast`, use by `event` MouseEvent
 * `fov` -- `{ w, h, z, max }` viewport, offset, and baseline relative unit
 * `geo` -- THREE.BoxGeometry
-* `group` -- output from DOM selector
-* `mat` -- THREE.Material for sides, cloned for front
-* `mat_line` -- THREE.Material for back
-* `mat_shader` -- THREE.RAWShaderMaterial for texture atlas
+* `grade` -- `{ group, atlas, …}` current accumulation of DOM selector's output
+* `mat` -- THREE.MeshBasicMaterial for sides, cloned for front
+* `mat_line` -- THREE.LineBasicMaterial for back
+* `mat_shader` -- THREE.RawShaderMaterial for texture atlas
+* `mat_shape` -- THREE.MeshBasicMaterial for OpenCV contours
 * `opt` -- `{ address, arc, depth, dispose, inPolar, selector, update() }` options for `dat.GUI`
 * `pointer` -- mouse position
 * `raycaster` -- THREE.Raycaster
@@ -69,15 +72,19 @@ Variables commonly referenced.
 * `renderer` -- THREE.Scene for `rect.mat` if (poster, atlas...)
 * `rendererCSS` -- THREE.Scene for `rect.mat` if (native, other...)
 * `scene` -- THREE.Scene
+* `wait` -- prevents `update` from duplicate invocations
 
 ## reference
 ### precept selector
 Structure depth is determined by a hierarchy of semantics, children, and settings.
-* `allow` whitelist -- `.allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
-* `block` blacklist -- `.block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template`
+* `allow` whitelist -- `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
+* `block` blacklist -- `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
 * `native` CSS3DRenderer -- `.mp-native,a,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
-* `poster` html-to-image -- `.poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,root`
+* `poster` html-to-image -- `.mp-poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
 * `native3d` environment -- `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
+* `cors` foreign -- `iframe,object,.yt`
+* `unset` quirks -- `.mp-offscreen`
+* `manual` user -- `.mp-loader,.mp-native,.mp-poster`
 
 ### rect mat types
 Media treatment is determined by tag, manual class, and settings.
