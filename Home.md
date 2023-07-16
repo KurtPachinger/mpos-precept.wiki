@@ -1,7 +1,7 @@
 Welcome to the (_in-progress_) mpos-precept wiki!
 
 ## `mpos`
-Add DOM elements to the scene based upon tag, tree, and settings.
+Add DOM elements to the scene based upon tag, tree, and settings. Update from live DOM. Apply view filter, arc. 
 
 ### `.add`
 Methods to grade and transform sets of elements or properties.
@@ -22,7 +22,7 @@ Methods to grade and transform sets of elements or properties.
 Create dummy HTML layout for tests.
 
 ### `.init` (opts)
-Initialize THREE scene and events.
+Initialize scene and events in standalone mode, or provide an existing `scene`, `camera`, and `renderer`.
 
 ### `.precept`
 Criteria to filter DOM nodes.
