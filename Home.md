@@ -90,9 +90,9 @@ Structure depth is determined by a hierarchy of semantics, children, and setting
 Media treatment is determined by tag, manual class, and settings.
 * `self` -- generic
 * `child` -- generic
-* `native` -- CSS3D
-* `poster` -- toSVG
-* `loader` -- SVGLoader
+* `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
+* `poster` -- html-to-image, which native is coerced to for VR (key `ux`)
+* `loader` -- SVGLoader, OpenCV WASM
 
 ### grade
 Accumulate process data.
