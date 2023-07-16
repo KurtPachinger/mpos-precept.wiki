@@ -102,11 +102,14 @@ Accumulate process data.
 * `group` -- THREE.Group
 * `inPolar` -- count of elements at or above threshold
 * `index` -- which run
+* `instanced` -- THREE.InstancedMesh
+* `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
 * `maxEls` -- length of selector children
 * `maxRes` -- `cells * minRes` or `16_384`
+* `minEls` -- current count of total nodes added, irrespective of view set by `inPolar`
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
+* `r_` -- `{ queue, atlas, other }` selection of rect elements
 * `ray` -- array index from `rects` to filter Instanced Mesh `instanceId` 
-* `rects` -- array of `{ atlas, el, css, inPolar, mat, x, y, z }`
-* `sX` -- scrollX
-* `sY` -- scrollY
+* `rects` -- array of `{ atlas, css, el, frame, inPolar, mat, r_, ux, x, y, z }`
+* `scroll` -- `{ x, y }`
 * `txt` -- array of #text nodes that were wrapped
