@@ -44,7 +44,7 @@ Criteria to filter DOM nodes.
 
 ### `.ux`
 User-experience utilities.
-* `event` (e) -- handle mouse events, with raycast metadata from element `data-idx`
+* `event` (e) -- handle mouse events, with raycast metadata from instanced element `data-idx`
 * `observer` -- IntersectionObserver will `update` elements which exceed `inPolar` threshold
 * `raycast` (e) -- find DOM element in THREE scene, and highlight atlas
 * `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
