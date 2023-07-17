@@ -36,7 +36,7 @@ Criteria to filter DOM nodes.
   |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
 * `index` -- count runs of `mpos.dom`
 * `manual` -- `['.mp-loader','.mp-native','.mp-poster']` shortcodes to pass `mat` type
-* `native` -- `['.mp-native', …]` DOM selectors for CSS3D interactive
+* `native` -- `['.mp-native', …]` DOM selectors for interactive which is traditionally CSS3D (if cors), or otherwise denoted with `ux` and coerced to `atlas` (which is `poster`)  
 * `native3d` -- `[…]` DOM selectors stub for other 3D scenes
 * `poster` -- `['.mp-poster', …]` DOM selectors to draw texture atlas
 * `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
