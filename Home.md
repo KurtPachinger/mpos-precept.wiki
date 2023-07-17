@@ -13,7 +13,7 @@ Methods to grade and transform sets of elements or properties.
     |NodeIterator::idx|struct::mat|atlas/transforms::box|
 * `fit` (dummy, group, opts) -- contain outputs
 * `loader` (rect, dummy, group) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
-* `old` (selector) -- dispose of THREE group, reset uids, release listeners
+* `old` (selector) -- dispose of THREE.Group, reset uids, release listeners
 * `opencv` (img, group, dummy) -- WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
 * `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
 * `src` (el, url, attr) -- sets src
