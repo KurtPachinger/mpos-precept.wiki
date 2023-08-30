@@ -74,8 +74,8 @@ Variables commonly referenced.
 * `unset` -- `{ display, margin, transform, left, right }` reset class for `html-to-image`
 
 ## reference
-### precept selector
-Structure depth is determined by a hierarchy of semantics, children, and settings.
+### precept
+Depth of selector tree is determined by a hierarchy of semantics, children, and settings.
 * `allow` whitelist -- `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
 * `block` blacklist -- `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
 * `native` CSS3DRenderer -- `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
@@ -85,13 +85,36 @@ Structure depth is determined by a hierarchy of semantics, children, and setting
 * `unset` quirks -- `.mp-offscreen`
 * `manual` user -- `.mp-loader,.mp-native,.mp-poster`
 
-### rect mat types
+### rect 
+Properties of DOM element.
+* `atlas` -- FIFO index for InstancedMesh shader
+* `bound` -- DomRect with `client:{w,h}` updated from `css` to compare for `ux` change
+* `css` -- `degree, radian, scale, style: CSSStyleDeclaration, transform`
+* `el` -- DOM element
+* `frame` -- last update from `timer`, prevents duplicate transforms
+* `inPolar` -- view threshold of element
+* `mat` -- fine label, derived from precept lists and manual classes
+* `r_` -- coarse label, may be `atlas` or `other`, largely derived from `mat`
+* `ux` -- `{ i, o, u }` maintains priority hints (in, out, updated)
+* `x` -- atlas x%/100
+* `y` -- atlas y%/100
+* `z` -- z-Index if set
+
+### mat
 Media treatment is determined by tag, manual class, and settings.
 * `self` -- generic
 * `child` -- generic
 * `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
-* `poster` -- html-to-image, which native is coerced to for VR (key `ux`)
+* `poster` -- html-to-image, which native is coerced to (for VR?)
 * `loader` -- File, SVGLoader, OpenCV WASM
+
+### loader
+Matches uri and mime against `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
+* `File` -- manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
+* `WEBM|MP4|OGV` -- THREE.VideoTexture
+* `.JSON` -- THREE.ObjectLoader, expects a valid object mesh
+* `.SVG` -- THREE.SVGLoader
+* `.GIF` -- SuperGif, cloned node becomes a CanvasTexture
 
 ### grade
 Accumulate process data.
@@ -111,7 +134,7 @@ Accumulate process data.
 * `osc` -- OffscreenCanvas
 * `r_` -- `{ queue, atlas, other }` subset of `rect` elements
 * `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
-* `rects` -- array of `{ atlas, css, el, frame, inPolar, mat, r_, ux, x, y, z }`
+* `rects` -- reference element meta by `data-idx`
 * `scroll` -- ~~`{ x, y }`~~
 * `txt` -- array of #text nodes that were wrapped
 * `wait` -- true when update is busy
