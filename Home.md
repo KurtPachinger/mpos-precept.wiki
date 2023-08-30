@@ -6,7 +6,7 @@ Add DOM elements to the scene based upon tag, tree, and settings. Update from li
 ### `.add`
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
-* `css` (rect, progress) -- toggle ancestors `.mp-unset` class (rotate, scale), transform quirks of `box` matrix, and update `rect.ux`
+* `css` (rect, progress) -- toggle ancestors `.mp-unset` class (rotate, scale), transform quirks of `box` matrix, and update `rect.ux` frame transforms
 * `dom` (selector, opts) -- parse HTML tags to depth (including comments) and update `grade`
     |flat-grade|deep-grade|update|
     |--|--|--|
@@ -47,7 +47,7 @@ User-experience utilities.
 * `raycast` (e) -- instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
 * `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
 * `render` -- tick a step
-* `timers` -- `{ clear(key), frame: [], reflow: [] }`
+* `timers` -- `{ clear(key), frame: [], reflow: [] }` value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
 
 ### `.var` 
 Variables commonly referenced.
