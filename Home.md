@@ -74,6 +74,46 @@ Variables commonly referenced.
 * `unset` -- `{ display, margin, transform, left, right }` reset class for `html-to-image`
 
 ## reference
+
+### grade
+Accumulate process data.
+* `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
+* `canvas` -- global canvas
+* `cells` -- sqrt of half `maxEls`
+* `el` -- selector
+* `group` -- THREE.Group for current selector
+* `inPolar` -- count of elements at or above view threshold
+* `index` -- count invocations of program
+* `instanced` -- THREE.InstancedMesh
+* `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
+* `maxEls` -- count of all selector children
+* `maxRes` -- `cells * minRes` or `16_384`
+* `minEls` -- count of elements added, affected by `inPolar` and user events
+* `minRes` -- pow ( `fov` / `fov.max` ) * 128
+* `osc` -- OffscreenCanvas
+* `r_` -- `{ queue, atlas, other }` subset of `rect` elements
+* `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
+* `rects` -- reference element meta by `data-idx`
+* `scroll` -- ~~`{ x, y }`~~
+* `txt` -- array of #text nodes that were wrapped
+* `wait` -- true when update is busy
+
+### loader
+Matches uri and mime against `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
+* `File` -- manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
+* `WEBM|MP4|OGV` -- THREE.VideoTexture
+* `.JSON` -- THREE.ObjectLoader, expects a valid object mesh
+* `.SVG` -- THREE.SVGLoader
+* `.GIF` -- SuperGif, cloned node becomes a CanvasTexture
+
+### mat
+Media treatment is determined by tag, manual class, and settings.
+* `self` -- generic
+* `child` -- generic
+* `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
+* `poster` -- html-to-image, which native is coerced to (for VR?)
+* `loader` -- File, SVGLoader, OpenCV WASM
+
 ### precept
 Depth of selector tree is determined by a hierarchy of semantics, children, and settings.
 * `allow` whitelist -- `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
@@ -100,41 +140,3 @@ Properties of DOM element.
 * `y` -- atlas y%/100
 * `z` -- z-Index if set
 
-### mat
-Media treatment is determined by tag, manual class, and settings.
-* `self` -- generic
-* `child` -- generic
-* `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
-* `poster` -- html-to-image, which native is coerced to (for VR?)
-* `loader` -- File, SVGLoader, OpenCV WASM
-
-### loader
-Matches uri and mime against `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
-* `File` -- manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
-* `WEBM|MP4|OGV` -- THREE.VideoTexture
-* `.JSON` -- THREE.ObjectLoader, expects a valid object mesh
-* `.SVG` -- THREE.SVGLoader
-* `.GIF` -- SuperGif, cloned node becomes a CanvasTexture
-
-### grade
-Accumulate process data.
-* `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
-* `canvas` -- global canvas
-* `cells` -- sqrt of half `maxEls`
-* `el` -- selector
-* `group` -- THREE.Group for current selector
-* `inPolar` -- count of elements at or above view threshold
-* `index` -- count invocations of program
-* `instanced` -- THREE.InstancedMesh
-* `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
-* `maxEls` -- count of all selector children
-* `maxRes` -- `cells * minRes` or `16_384`
-* `minEls` -- count of elements added, affected by `inPolar` and user events
-* `minRes` -- pow ( `fov` / `fov.max` ) * 128
-* `osc` -- OffscreenCanvas
-* `r_` -- `{ queue, atlas, other }` subset of `rect` elements
-* `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
-* `rects` -- reference element meta by `data-idx`
-* `scroll` -- ~~`{ x, y }`~~
-* `txt` -- array of #text nodes that were wrapped
-* `wait` -- true when update is busy
