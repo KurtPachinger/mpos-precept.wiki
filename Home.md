@@ -98,6 +98,7 @@ Accumulate process data.
 * `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
 * `canvas` -- global canvas
 * `cells` -- sqrt of half `maxEls`
+* `el` -- selector
 * `group` -- THREE.Group for current selector
 * `inPolar` -- count of elements at or above view threshold
 * `index` -- count invocations of program
@@ -107,8 +108,10 @@ Accumulate process data.
 * `maxRes` -- `cells * minRes` or `16_384`
 * `minEls` -- count of elements added, affected by `inPolar` and user events
 * `minRes` -- pow ( `fov` / `fov.max` ) * 128
+* `osc` -- OffscreenCanvas
 * `r_` -- `{ queue, atlas, other }` subset of `rect` elements
 * `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
 * `rects` -- array of `{ atlas, css, el, frame, inPolar, mat, r_, ux, x, y, z }`
-* `scroll` -- `{ x, y }`
+* `scroll` -- ~~`{ x, y }`~~
 * `txt` -- array of #text nodes that were wrapped
+* `wait` -- true when update is busy
