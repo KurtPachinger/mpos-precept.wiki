@@ -6,20 +6,18 @@ Add DOM elements to the scene based upon tag, tree, and settings. Update from li
 ### `.add`
 Methods to grade and transform sets of elements or properties.
 * `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
-* `css` (rect, progress) -- toggle ancestors `.unset` class (rotate, scale) and transform quirks of `box` matrix
-* `dom` (selector, opts) -- parse HTML tags to depth and update `grade`
+* `css` (rect, progress) -- toggle ancestors `.mp-unset` class (rotate, scale), transform quirks of `box` matrix, and update `rect.ux`
+* `dom` (selector, opts) -- parse HTML tags to depth (including comments) and update `grade`
     |flat-grade|deep-grade|update|
     |--|--|--|
     |NodeIterator::idx|struct::mat|atlas/transforms::box|
 * `fit` (dummy, group, opts) -- contain outputs
-* `loader` (rect, dummy, group) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
+* `loader` (source, dummy) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
 * `old` (selector) -- dispose of THREE.Group, reset `data-idx`, release listeners
 * `opencv` (img, group, dummy) -- WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
+* `pyr` (width, height, thumb) -- returns dimensions scaled to thumb
 * `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
 * `src` (el, url, attr) -- sets src
-
-### `.gen` (num, selector)
-Create dummy HTML layout for tests.
 
 ### `.init` (opts)
 Initialize scene and events in standalone mode, or provide an existing `scene`, `camera`, and `renderer`.
@@ -49,37 +47,38 @@ User-experience utilities.
 * `raycast` (e) -- instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
 * `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
 * `render` -- tick a step
-* `timers` -- `{ reflow, frame }`
+* `timers` -- `{ clear(key), frame: [], reflow: [] }`
 
 ### `.var` 
 Variables commonly referenced.
 * `camera` -- THREE.PerspectiveCamera
-* `carot` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
+* `caret` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
 * `controls` -- THREE.MapControls
-* `cv` -- `true` if OpenCV was injected by `loader` 
+* `cv` -- ~~`true` if OpenCV was injected by `loader`~~
 * `events` -- `{ target, x, y, position, ux }` current element meta from `raycast`, use by `event` MouseEvent
 * `fov` -- `{ w, h, z, max }` viewport, offset, and baseline relative unit
 * `geo` -- THREE.BoxGeometry
-* `grade` -- `{ group, atlas, …}` current accumulation of DOM selector's output
+* `grade` -- `{ atlas, group, rects, wait…}` current accumulation of DOM selector's output
 * `mat` -- THREE.MeshBasicMaterial for sides, cloned for front
 * `mat_line` -- THREE.LineBasicMaterial for back
 * `mat_shader` -- THREE.RawShaderMaterial for texture atlas
 * `mat_shape` -- THREE.MeshBasicMaterial for OpenCV contours
 * `opt` -- `{ address, arc, depth, dispose, inPolar, selector, update() }` options for `dat.GUI`
 * `pointer` -- mouse position
+* `proxy` -- true if `init` supplied a scene, camera, and renderer
 * `raycaster` -- THREE.Raycaster
 * `reflow` -- setTimeout
 * `renderer` -- THREE.Renderer for `rect.mat` if (poster, atlas...)
 * `rendererCSS` -- THREE.Renderer for `rect.mat` if (native, other...)
 * `scene` -- THREE.Scene
-* `wait` -- prevents `update` from duplicate invocations
+* `unset` -- `{ display, margin, transform, left, right }` reset class for `html-to-image`
 
 ## reference
 ### precept selector
 Structure depth is determined by a hierarchy of semantics, children, and settings.
 * `allow` whitelist -- `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
 * `block` blacklist -- `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
-* `native` CSS3DRenderer -- `.mp-native,a,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
+* `native` CSS3DRenderer -- `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
 * `poster` html-to-image -- `.mp-poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
 * `native3d` environment -- `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
 * `cors` foreign -- `iframe,object,.yt`
