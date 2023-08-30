@@ -129,13 +129,13 @@ Depth of selector tree is determined by a hierarchy of semantics, children, and 
 Properties of DOM element.
 * `atlas` -- FIFO index for InstancedMesh shader
 * `bound` -- DomRect with `client:{w,h}` updated from `css` to compare for `ux` change
-* `css` -- `degree, radian, scale, style: CSSStyleDeclaration, transform`
+* `css` -- `{ degree, radian, scale, style: CSSStyleDeclaration, transform }`
 * `el` -- DOM element
 * `frame` -- last update from `timer`, prevents duplicate transforms
 * `inPolar` -- view threshold of element
 * `mat` -- fine label, derived from precept lists and manual classes
 * `r_` -- coarse label, may be `atlas` or `other`, largely derived from `mat`
-* `ux` -- `{ i, o, u }` maintains priority hints (in, out, updated)
+* `ux` -- `{ i, o, u }` priority hint from (in) element type, (out+in) css state including pseudo, (update css/box/both) frame differs
 * `x` -- atlas x%/100
 * `y` -- atlas y%/100
 * `z` -- z-Index if set
