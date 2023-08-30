@@ -11,6 +11,8 @@ Methods to grade and transform sets of elements or properties.
     |flat-grade|deep-grade|update|
     |--|--|--|
     |NodeIterator::idx|struct::mat|atlas/transforms::box|
+
+   if a `#comment` node begins `//_THREE` it will `exec()` unless `opts.parse()` is provided 
 * `fit` (dummy, group, opts) -- contain outputs
 * `loader` (source, dummy) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
 * `old` (selector) -- dispose of THREE.Group, reset `data-idx`, release listeners
