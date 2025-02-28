@@ -1,10 +1,10 @@
 
-
 ## Precept Grade
 DOM hierarchy is matched against lists of elements.
 
 ```mermaid
 flowchart TB
+
 
 window-.-selector
 subgraph selector
@@ -32,29 +32,33 @@ poster-->html-to-image
 a-->loader
 ```
 
+
 ## Sync Frame
 Update media queue and synthetic events.
 ```mermaid
 stateDiagram
 direction LR
 
+
+
+
+
 [*] --> reflow: ux event
 
 state reflow {
   queue
- }
+}
 
-queue --> update
+queue --> sync
 
-state update {
+state sync {
   targets
   rects
- }
+}
 
 rects --> render
 targets --> raycast: capture
 
-    
 state mouseevent {
   raycast --> dispatch: bubble
 }
@@ -64,4 +68,64 @@ dispatch --> [*]
 mapcontrols --> render: change
 note right of render :syncFPS
     
+```
+
+
+## Rect
+```mermaid
+stateDiagram
+direction LR
+
+
+  state atlas{
+    toSVG
+  }
+
+  atlas-->transforms
+
+  state transforms{
+    box
+  }
+
+
+
+transforms --> [*]
+transforms --> render
+
+note left of rate :phase bubble/capture of pseudo states
+
+[*] --> sync
+
+state sync {
+  rects
+}
+
+  rects-->rate: timeslice
+  rate-->atlas
+
+  state rate {
+    
+
+    state css {
+      state "differ" as css1
+      state "differ differ" as css2
+      css1 --> css2: phase
+    }
+
+    css-->rect.ux
+    rect.ux-->rate2: phase
+
+    state rect.ux { 
+      state "o: 0+" as ux1
+      state "u: { matrix, tween, pseudo }" as ux1
+    }
+
+    state "children" as rate2
+
+inPolar
+  }
+
+
+
+
 ```
