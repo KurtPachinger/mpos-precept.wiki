@@ -71,23 +71,21 @@ note right of render :syncFPS
 ```
 
 
-## Rect
+## Queue Reduction
 ```mermaid
 stateDiagram
 direction LR
 
 
-  state atlas{
-    toSVG
-  }
+state atlas{
+  toSVG
+}
 
-  atlas-->transforms
+atlas-->transforms
 
-  state transforms{
-    box
-  }
-
-
+state transforms{
+  box
+}
 
 transforms --> [*]
 transforms --> render
@@ -100,32 +98,28 @@ state sync {
   rects
 }
 
-  rects-->rate: timeslice
-  rate-->atlas
+rects-->rate: timeslice
+rate-->atlas
 
-  state rate {
-    
+state rate {
 
-    state css {
-      state "differ" as css1
-      state "differ differ" as css2
-      css1 --> css2: phase
-    }
-
-    css-->rect.ux
-    rect.ux-->rate2: phase
-
-    state rect.ux { 
-      state "o: 0+" as ux1
-      state "u: { matrix, tween, pseudo }" as ux1
-    }
-
-    state "children" as rate2
-
-inPolar
+  state css {
+    state "differ" as css1
+    state "differ differ" as css2
+    css1 --> css2: phase
   }
 
+  css-->rect.ux
+  rect.ux-->rate2: phase
 
+  state rect.ux { 
+    state "o: 0+" as ux1
+    state "u: { matrix, tween, pseudo }" as ux1
+  }
 
+  state "children" as rate2
+
+  inPolar
+}
 
 ```
