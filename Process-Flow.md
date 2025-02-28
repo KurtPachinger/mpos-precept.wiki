@@ -10,7 +10,7 @@ window-.-selector
 subgraph selector
  direction TB
  parent--depth-->child
- child--maxRes-->parent
+ child--max-->parent
 end
 
 grade("sanitize, transform")
