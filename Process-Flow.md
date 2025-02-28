@@ -1,4 +1,4 @@
-## Working Drat
+
 
 ## Precept Grade
 DOM hierarchy is matched against lists of elements.
@@ -30,4 +30,38 @@ c-.yes-.->CSS3DRenderer
 c--no--->html-to-image
 poster-->html-to-image
 a-->loader
+```
+
+## Sync Frame
+Update media queue and synthetic events.
+```mermaid
+stateDiagram
+direction LR
+
+[*] --> reflow: ux event
+
+state reflow {
+  queue
+ }
+
+queue --> update
+
+state update {
+  targets
+  rects
+ }
+
+rects --> render
+targets --> raycast: capture
+
+    
+state mouseevent {
+  raycast --> dispatch: bubble
+}
+
+dispatch --> [*]
+
+mapcontrols --> render: change
+note right of render :syncFPS
+    
 ```
