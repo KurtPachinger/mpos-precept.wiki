@@ -40,9 +40,6 @@ stateDiagram
 direction LR
 
 
-
-
-
 [*] --> reflow: ux event
 
 state reflow {
@@ -71,7 +68,8 @@ note right of render :syncFPS
 ```
 
 
-## Queue Reduction
+## Sync Phase
+Reduce media queue via rect.ux differs.
 ```mermaid
 stateDiagram
 direction LR
