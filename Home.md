@@ -1,80 +1,140 @@
 Welcome to the (_in-progress_) mpos-precept wiki!
 
 ## `mpos`
-Add DOM elements to the scene based upon tag, tree, and settings. Update from live DOM. Apply view filter, arc. 
+See the welcome or wiki for more information.
 
-### `.add`
-Methods to grade and transform sets of elements or properties.
-* `box` (rect, opts) -- transfers element properties and type into THREE, and may lazily call `loader`
-* `css` (rect, progress) -- toggle ancestors `.mp-unset` class (rotate, scale), transform quirks of `box` matrix, and update `rect.ux` frame transforms
-* `dom` (selector, opts) -- parse HTML tags to depth (including comments) and update `grade`
-    |flat-grade|deep-grade|update|
-    |--|--|--|
-    |NodeIterator::idx|struct::mat|atlas/transforms::box|
+## `.fnVar` *( tool, value, opts )*
+Utility for `tool` to map key in variable scope, and act as an access gateway or filter.
 
-   - if a `#comment` node begins `//_THREE` it will `exec()` unless `opts.parse()` is provided
-   - if an unwrapped `#text` node has siblings it will be wrapped `.mp-poster`
-* `fit` (dummy, group, opts) -- contain outputs
-* `loader` (source, dummy) -- pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
-* `old` (selector) -- dispose of THREE.Group, reset `data-idx`, release listeners
-* `opencv` (img, group, dummy) -- WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
-* `pyr` (width, height, thumb) -- returns dimensions scaled to thumb
-* `shader` (canvas, texStep) -- texture atlas shader for Instanced Mesh
-* `src` (el, url, attr) -- sets src
+## `.init` *( opts )*
+Initialize scene, containers, and EventListeners. You may provide a `scene`, `camera`, and `renderer`.
 
-### `.init` (opts)
-Initialize scene and events in standalone mode, or provide an existing `scene`, `camera`, and `renderer`.
+## `.mod`
+   - ### `add` *( selector, opts )* ::
+     Parse HTML tags to depth (including comments) and update `grade`.
+       - a `#comment` node which begins `//__THREE__` will `exec()` or use `opts.parse()` if provided
+       - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
 
-### `.precept`
-Criteria to filter DOM nodes.
-* `allow` -- `['.mp-allow', …]` DOM selectors for depth and hierarchy
-* `block` -- `['.mp-block', …]` DOM selectors to blacklist unsafe elements
-* `canvas` -- atlas uses this globally
-* `cors` -- `['iframe','object','.yt']` DOM selectors for foreign objects, which don't draw in `html-to-image`
-* `inPolar` (node, control) -- returns node visibility, to compare with threshold `.var.opt.inPolar`
-  |false|true|1|2|3|4|
-  |--|--|--|--|--|--|
-  |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
-* `index` -- count runs of `mpos.dom`
-* `manual` -- `['.mp-loader','.mp-native','.mp-poster']` shortcodes to pass `mat` type
-* `native` -- `['.mp-native', …]` DOM selectors for interactive which is traditionally CSS3D (if cors), or otherwise denoted with `ux` and coerced to `atlas` (which is `poster`)  
-* `native3d` -- `[…]` DOM selectors stub for other 3D scenes
-* `poster` -- `['.mp-poster', …]` DOM selectors to draw texture atlas
-* `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
-* `update` (grade, dataIdx) -- process `queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update (based on `mat` and `obj`)
+   - ### `precept` *{ }* ::
+     Criteria to filter DOM nodes.
+       - `allow` -- `['.mp-allow', …]` DOM selectors for depth and hierarchy
+       - `block` -- `['.mp-block', …]` DOM selectors to blacklist unsafe elements
+       - `cors` -- `['iframe','object','.yt']` DOM selectors for foreign objects, which don't draw in `html-to-image`
+       - `manual` -- `['.mp-loader','.mp-native','.mp-poster']` shortcodes to pass `mat` type
+       - `native` -- `['.mp-native', …]` DOM selectors for interactive which is traditionally CSS3D (if cors), or otherwise denoted with `ux` and coerced to `atlas` (which is `poster`)  
+       - `native3d` -- `[…]` DOM selectors stub for other 3D scenes
+       - `parse` *(node)* -- execute text comments
+       - `poster` -- `['.mp-poster', …]` DOM selectors to draw texture atlas
+       - `tween` -- css styles to differ within frame phase pre/post
+       - `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
+        
 
-### `.ux`
-User-experience utilities.
-* `event` (e) -- handle mouse events, with `raycast` metadata
-* `observer` -- IntersectionObserver will `update` elements which exceed `inPolar` threshold
-* `raycast` (e) -- instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
-* `reflow` (e) -- lazily enqueue `update`, from `event` such as resize or scroll
-* `render` -- tick a step
-* `timers` -- `{ clear(key), frame: [], reflow: [] }` value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
+   - ### `rect` *class* ::
+   - ### `treeDeep` *( grade, opts )*  ::
+   - ### `treeFlat` *( grade, opts )* ::
+   - ### `treeGrade` *class* ::
+   - ### `treeSort` *( grade )* ::
 
-### `.var` 
-Variables commonly referenced.
-* `camera` -- THREE.PerspectiveCamera
-* `caret` -- location of raycast element on `atlas` and visibility in regard to `inPolar`
-* `controls` -- THREE.MapControls
-* `cv` -- ~~`true` if OpenCV was injected by `loader`~~
-* `events` -- `{ target, x, y, position, ux }` current element meta from `raycast`, use by `event` MouseEvent
-* `fov` -- `{ w, h, z, max }` viewport, offset, and baseline relative unit
-* `geo` -- THREE.BoxGeometry
-* `grade` -- `{ atlas, group, rects, wait…}` current accumulation of DOM selector's output
-* `mat` -- THREE.MeshBasicMaterial for sides, cloned for front
-* `mat_line` -- THREE.LineBasicMaterial for back
-* `mat_shader` -- THREE.RawShaderMaterial for texture atlas
-* `mat_shape` -- THREE.MeshBasicMaterial for OpenCV contours
-* `opt` -- `{ address, arc, depth, dispose, inPolar, selector, update() }` options for `dat.GUI`
-* `pointer` -- mouse position
-* `proxy` -- true if `init` supplied a scene, camera, and renderer
-* `raycaster` -- THREE.Raycaster
-* `reflow` -- setTimeout
-* `renderer` -- THREE.Renderer for `rect.mat` if (poster, atlas...)
-* `rendererCSS` -- THREE.Renderer for `rect.mat` if (native, other...)
-* `scene` -- THREE.Scene
-* `unset` -- `{ display, margin, transform, left, right }` reset class for `html-to-image`
+## `.set`
+   Methods to grade and transform sets of elements or properties.
+   - ### `box` *( rect, opts )* ::
+     Create geometry from element type, and update matrix. May lazily call `loader`.
+   - ### `cache` *( asset, uri, data )* ::
+   - ### `css` *( rect, frame )* ::
+     Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
+   - ### `fit` *( dummy, group, opts )* ::
+     Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
+   - ### `inPolar` *( rect, control )* ::
+     Return node visibility, to compare with options threshold.
+     |false|true|1|2|3|4|
+     |--|--|--|--|--|--|
+     |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
+   - ### `key` *( grade, rect )* ::
+   - ### `loader` *( rect, dummy )* ::
+     Pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
+   - ### `opencv` *( image, group, dummy )* ::
+     WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
+   - ### `shader` *( canvas, texStep, mat_shader )* ::
+     Texture atlas shader for Instanced Mesh
+   - ### `use` *( object, update )* ::
+
+## `.step`
+   - ### `atlas` *( grade, step )* ::
+   - ### `rate` *( grade, step )* ::
+   - ### `sync` *( grade, pointer )* ::
+     Process `queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update (based on `mat` and `obj`).
+   - ### `transform` *( grade, step, paint )* ::
+
+## `.ux`
+   User-experience utilities.
+   - ### `event` *( e )* ::
+     Handle mouse events, with `raycast` metadata
+   - ### `events` *{ pointer, raycaster, synthetic, target }* ::
+     Current element meta from `raycast`, use by `event` MouseEvent
+   - ### `observer` *IntersectionObserver* ::
+     IntersectionObserver will `update` elements which exceed `inPolar` threshold
+   - ### `raycast` *( e )* ::
+     Instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
+   - ### `reflow` *( e )* ::
+     Lazily enqueue `update`, from `event` such as resize or scroll
+   - ### `render` *( gate )* ::
+     Tick a step
+   - ### `timers` *{ reflow: [], delay: [], clear(key) }* ::
+     value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
+
+## `.var`
+   Variables commonly referenced.
+   - ### `batch` *#* ::
+   - ### `cache` *Map* ::
+   - ### `camera` *PerspectiveCamera* ::
+     THREE.PerspectiveCamera
+   - ### `caret` *Element* ::
+     Location of raycast element on `atlas` and visibility in regard to `inPolar`
+   - ### `controls` *MapControls* ::
+     THREE.MapControls
+   - ### `fov` *{ basis, dpr, width, height, z }* ::
+     Viewport, offset, and baseline relative unit
+   - ### `geo` *BoxGeometry* ::
+     THREE.BoxGeometry
+   - ### `grade` *class { atlas, group, rects, wait…}* ::
+     Current accumulation of DOM selector's output
+   - ### `mat` *MeshBasicMaterial* ::
+     THREE.MeshBasicMaterial for sides, cloned for front
+   - ### `mat_line` *MeshBasicMaterial* ::
+     THREE.LineBasicMaterial for back
+   - ### `mat_shader` *RawShaderMaterial* ::
+     THREE.RawShaderMaterial for texture atlas
+   - ### `mat_shape` *MeshBasicMaterial* ::
+     THREE.MeshBasicMaterial for OpenCV contours
+   - ### `opt` *{ arc, custom, delay, depth, inPolar, selector, update() }* ::
+     options for `dat.GUI`
+   - ### `renderer` *WebGLRenderer* ::
+     THREE.Renderer for `rect.mat` if (poster, atlas...)
+   - ### `rendererCSS` *CSS3DRenderer* ::
+     THREE.Renderer for `rect.mat` if (native, other...)
+   - ### `reset` *`{ margin, transform, imageRendering }`* ::
+     reset class for `html-to-image`
+   - ### `scene` *Scene* ::
+     THREE.Scene
+   - ### `time` *{ }* ::
+   - ### `tool` *{ }* ::
+     - `avg` ::
+     - `chain` ::
+     - `diffs` ::
+     - `dpr` ::
+     - `find` ::
+     - `march` ::
+     - `old` :: dispose of THREE.Group, reset `data-idx`, release listeners
+     - `pyr` *( width, height, thumb )* :: returns dimensions scaled to thumb
+     - `resort` ::
+     - `source` *( el, url, attr )* :: -- sets source of object to fetch offscreen
+   - ### `worker` *Worker* ::
+     Stub to offload jobs.
+
+
+---
+---
+
 
 ## reference
 
@@ -142,4 +202,3 @@ Properties of DOM element.
 * `x` -- atlas x%/100
 * `y` -- atlas y%/100
 * `z` -- z-Index if set
-
