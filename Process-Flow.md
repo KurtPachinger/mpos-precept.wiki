@@ -3,7 +3,7 @@
 DOM hierarchy is matched against lists of elements.
 
 ```mermaid
-flowchart TB
+flowchart LR
 
 
 window-.-selector
@@ -21,13 +21,13 @@ subgraph type
   a("1x: structure, visibility")
   grade-.-tag{blacklist}
   a-->b{interactive}
-  b--no---poster("2x: img, text")
+  b--no-->poster("2x: img, text")
   b--yes---native("3x: form, video")
   native-->c{cors}
 end
 
 c-.yes-.->CSS3DRenderer
-c--no--->html-to-image
+c--no-->html-to-image
 poster-->html-to-image
 a-->loader
 ```
