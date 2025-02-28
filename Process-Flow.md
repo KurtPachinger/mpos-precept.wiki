@@ -5,29 +5,28 @@ DOM hierarchy is matched against lists of elements.
 ```mermaid
 flowchart LR
 
-
 window-.-selector
 subgraph selector
  direction TB
- parent--depth-->child
- child--max-->parent
+ parent-- depth -->child
+ child-- max -->parent
 end
 
 grade("sanitize, transform")
-selector-->grade-->a
+selector--> grade -->a
 
 subgraph type
   direction TB
   a("1x: structure, visibility")
   grade-.-tag{blacklist}
   a-->b{interactive}
-  b--no-->poster("2x: img, text")
-  b--yes---native("3x: form, video")
+  b-- yes ---native("3x: form, video")
   native-->c{cors}
+  b-- no -->poster("2x: img, text")
 end
 
-c-.yes-.->CSS3DRenderer
-c--no-->html-to-image
+c-. yes -.->CSS3DRenderer
+c-- no -->html-to-image
 poster-->html-to-image
 a-->loader
 ```
