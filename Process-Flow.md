@@ -68,7 +68,7 @@ note right of render :syncFPS
 
 
 ## Sync Phase
-Reduce media queue via rect.ux differs.
+Reduce media queue via feature differs of rect.ux.
 ```mermaid
 stateDiagram
 direction LR
