@@ -4,11 +4,15 @@ For more abstract information, view the [Welcome](https://github.com/KurtPaching
 ## `.fnVar`
 Utility for `tool` to map key in variable scope, and act as an access gateway or filter.
 
-## `.init`
+## [ `.init` ](#abc) (1, 2, 3)
 Initialize scene, containers, and EventListeners. You may provide a `scene`, `camera`, and `renderer`.
 
 ## `.mod`
-   - ###### `add` *( selector, opts )* ::
+
+Test
+ :  test
+
+   - `add` *( selector, opts )* 
      Parse HTML tags to depth (including comments) and update `grade`.
        - a `#comment` node which begins `//__THREE__` will `exec()` or use `opts.parse()` if provided
        - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
