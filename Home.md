@@ -130,6 +130,33 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
 
 # Reference
 
+
+## precept
+Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
+   - `allow` whitelist — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
+   - `block` blacklist — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,track,source,iframe:not([src])`
+   - `native` CSS3DRenderer — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
+   - `poster` texture atlas — `.mp-poster,canvas,img,picture,figcaption,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
+   - `native3d` environment — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
+   - `cors` foreign taint — `iframe,object,.yt`
+   - `unset` quirks — `.mp-offscreen`
+   - `manual` user specified — `.mp-loader,.mp-poster,.mp-native`
+   - `tween` discrete styles to differ — `width,height,border,margin,padding,top,right,bottom,left,position,flex,display,visibility,opacity,mask,filter,mix-blend-mode,background-blend-mode,color,background,font,text-align,float,border-radius,box-shadow,animation,transition`
+
+Match element `rect.minor` to determine the functional output.
+   - `self` — generic
+   - `child` — generic (has siblings)
+   - `native` — coerced by media usage (form) and restrictions (CORS)
+   - `poster` — texture atlas for common elements, with various qualities
+   - `loader` — an object or file requires additional resources
+
+Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
+   - `File` — manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
+   - `WEBM|MP4|OGV` — THREE.VideoTexture
+   - `.JSON` — THREE.ObjectLoader expects valid mesh
+   - `.SVG` — THREE.SVGLoader with minimal divisions
+   - `.GIF` — frames from `gifuct` are pre-rendered and `imageData` is freed
+
 ## grade
 Accumulate process data.
 * `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
@@ -152,33 +179,6 @@ Accumulate process data.
 * `scroll` -- ~~`{ x, y }`~~
 * `txt` -- array of #text nodes that were wrapped
 * `wait` -- true when update is busy
-
-
-## precept
-   Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
-   - `allow` whitelist — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
-   - `block` blacklist — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
-   - `native` CSS3DRenderer — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
-   - `poster` html-to-image — `.mp-poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
-   - `native3d` environment — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
-   - `cors` foreign — `iframe,object,.yt`
-   - `unset` quirks — `.mp-offscreen`
-   - `manual` user — `.mp-loader,.mp-native,.mp-poster`
-
-Match element `rect.minor` to determine the functional output.
-   - `self` — generic
-   - `child` — generic (has siblings)
-   - `native` — coerced by media usage (form) and restrictions (CORS)
-   - `poster` — texture atlas for common elements, with various qualities
-   - `loader` — an object or file requires additional resources
-
-Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
-   - `File` — manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
-   - `WEBM|MP4|OGV` — THREE.VideoTexture
-   - `.JSON` — THREE.ObjectLoader, expects a valid object mesh
-   - `.SVG` — THREE.SVGLoader
-   - `.GIF` — SuperGif, cloned node becomes a CanvasTexture
-
 
 ## rect 
 Properties of DOM element.
