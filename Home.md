@@ -44,10 +44,10 @@ Methods to grade and transform sets of elements or properties.
 - `use` — Utility to pass through manual matrix updates
 
 ## `.step`
-- `atlas` — 
-- `rate` — 
-- `sync` — Process `grade queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update.
-- `transform` — *( grade, step, paint )*
+- `atlas` — Draw cells of queue from qualified `rect.ux` options.
+- `rate` — Frame phase to [propagate or reduce](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
+- `sync` — [PRocess](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#sync-frame) `queue` of `rects` within boundary of `time`.
+- `transform` — Compose `box` and update uv/color. Update raycast `targets` and render.  
 
 ## `.ux`
 User-experience utilities.
