@@ -1,5 +1,5 @@
 # mpos
-For more abstract information, view the [Welcome](https://github.com/KurtPachinger/mpos-precept#mpos-precept) or [Process Flow](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow).
+For more abstract information, view the [Welcome](https://github.com/KurtPachinger/mpos-precept#mpos-precept) or [Process Flow](../Process-Flow).
 
 ## `.fnVar`
 Utility for `tool` to map scope, and act as an access gateway.
@@ -9,7 +9,7 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
 
 ## `.mod`
 Imposter DOM rects in THREE
-- `add` — [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
+- `add` — [Traverse HTML nodes](../Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
 - `precept` — [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
   - `allow` — Proceed as structural hierarchy
   - `block` — Blacklist unsafe element
@@ -45,8 +45,8 @@ Methods to grade and transform sets of elements or properties.
 
 ## `.step`
 - `atlas` — Draw cells of queue from qualified `rect.ux` options.
-- `rate` — Frame phase to [propagate or reduce](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
-- `sync` — [PRocess](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#sync-frame) `queue` of `rects` within boundary of `time`.
+- `rate` — Frame phase to [propagate or reduce](../Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
+- `sync` — [Process](../Process-Flow#sync-frame) `queue` of `rects` within boundary of `time`.
 - `transform` — Compose `box` and update uv/color. Update raycast `targets` and render.  
 
 ## `.ux`
