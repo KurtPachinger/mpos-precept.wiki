@@ -9,7 +9,7 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
 
 ## `.mod`
    - `add` —
-     Traverse HTML nodes and then update `grade`. Remove old instances, grade tree, and create atlas.
+     [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
    - `precept` — 
      Criteria to filter DOM node, by matching selector.
        - `allow` — `['.mp-allow', …]` Proceed as structural hierarchy
@@ -23,12 +23,12 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
        - `tween` — CSS styles to differ, pre/post the frame phase of bubble/capture
        - `unset` — `['.mp-offscreen']` Quirk or convenience
 
-   - `rect` —
-   - `treeDeep` —
-   - `treeFlat` —
+   - `rect` — [State of element grade](#rect), including: index/uv, major/minor, css/bound, transform.
+   - `treeDeep` — `add` 2
+   - `treeFlat` — `add` Process scripts, wrap inline elements, and count.
        - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
-   - `treeGrade` —
-   - `treeSort` —
+   - `treeGrade` — [State of DOM rects](#grade), including: Sets/Groups, events/queue, time/frame.
+   - `treeSort` — `add` 
 
 ## `.set`
    Methods to grade and transform sets of elements or properties.
