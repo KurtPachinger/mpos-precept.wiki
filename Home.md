@@ -44,7 +44,7 @@ Methods to grade and transform sets of elements or properties.
 - `use` — Utility to pass through manual matrix updates
 
 ## `.step`
-- `atlas` — Draw cells of queue from qualified `rect.ux` options.
+- `atlas` — Draw cells of qualified `rect.ux` options.
 - `rate` — Frame phase to [propagate or reduce](Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
 - `sync` — [Queue of rects](Process-Flow#sync-frame) is updated within time-gated quality.
 - `transform` — Compose `box` and update uv/color. Update raycast `targets` and render.  
