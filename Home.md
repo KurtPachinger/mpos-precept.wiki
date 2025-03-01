@@ -11,24 +11,23 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
    - `add` —
      [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
    - `precept` — 
-     Criteria to filter DOM node, by matching selector.
+     [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
        - `allow` — `['.mp-allow', …]` Proceed as structural hierarchy
        - `block` — `['.mp-block', …]` Blacklist unsafe element
        - `cors` — `['iframe','object','.yt']` Use CSS3DRenderer if foreign object won't coerce to canvas
        - `manual` — Minor subset of classes, for user to specify type (`mp-loader, mp-native, mp-poster`)
        - `native` — `['.mp-native', …]` Interactive media type with frequent usage
        - `native3d` — `[…]` Stub to relay other 3D scene
-       - `parse` — Execute text `#comment` which begins `//__THREE__`
+       - `parse` — Execute comment which begins `//__THREE__`
        - `poster` — `['.mp-poster', …]` Draw texture atlas
        - `tween` — CSS styles to differ, pre/post the frame phase of bubble/capture
        - `unset` — `['.mp-offscreen']` Quirk or convenience
 
-   - `rect` — [State of element grade](#rect), including: index/uv, major/minor, css/bound, transform.
-   - `treeDeep` — `add` 2
-   - `treeFlat` — `add` Process scripts, wrap inline elements, and count.
-       - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
+   - `rect` — [State of element grade](#rect), including: index/uv, major/minor, style/bound, transform.
+   - `treeDeep` — Traverse element children and `grade` by `precept` match.
+   - `treeFlat` — Index elements, wrap non-block, and parse scripts.
    - `treeGrade` — [State of DOM rects](#grade), including: Sets/Groups, events/queue, time/frame.
-   - `treeSort` — `add` 
+   - `treeSort` — Tail pass to revise `grade` using accumulate values.
 
 ## `.set`
    Methods to grade and transform sets of elements or properties.
@@ -154,32 +153,32 @@ Accumulate process data.
 * `txt` -- array of #text nodes that were wrapped
 * `wait` -- true when update is busy
 
-## loader
-Matches uri and mime against `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
-* `File` -- manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
-* `WEBM|MP4|OGV` -- THREE.VideoTexture
-* `.JSON` -- THREE.ObjectLoader, expects a valid object mesh
-* `.SVG` -- THREE.SVGLoader
-* `.GIF` -- SuperGif, cloned node becomes a CanvasTexture
-
-## mat
-Media treatment is determined by tag, manual class, and settings.
-* `self` -- generic
-* `child` -- generic
-* `native` -- CSS3D, for elements of foreign origin (CORS) which html-to-image does not draw
-* `poster` -- html-to-image, which native is coerced to (for VR?)
-* `loader` -- File, SVGLoader, OpenCV WASM
 
 ## precept
-Depth of selector tree is determined by a hierarchy of semantics, children, and settings.
-* `allow` whitelist -- `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
-* `block` blacklist -- `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
-* `native` CSS3DRenderer -- `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
-* `poster` html-to-image -- `.mp-poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
-* `native3d` environment -- `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
-* `cors` foreign -- `iframe,object,.yt`
-* `unset` quirks -- `.mp-offscreen`
-* `manual` user -- `.mp-loader,.mp-native,.mp-poster`
+   Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
+   - `allow` whitelist — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
+   - `block` blacklist — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,iframe:not([src])`
+   - `native` CSS3DRenderer — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
+   - `poster` html-to-image — `.mp-poster,canvas,picture,img,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
+   - `native3d` environment — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
+   - `cors` foreign — `iframe,object,.yt`
+   - `unset` quirks — `.mp-offscreen`
+   - `manual` user — `.mp-loader,.mp-native,.mp-poster`
+
+Match element `rect.minor` to determine the functional output.
+   - `self` — generic
+   - `child` — generic (has siblings)
+   - `native` — coerced by media usage (form) and restrictions (CORS)
+   - `poster` — texture atlas for common elements, with various qualities
+   - `loader` — an object or file requires additional resources
+
+Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|png|webp|webm|mp4|ogv`.
+   - `File` — manual class `.mp-loader` outputs paths via `OpenCV` for mimes matching generic+image. Otherwise, THREE.FileLoader is specified but has no output.
+   - `WEBM|MP4|OGV` — THREE.VideoTexture
+   - `.JSON` — THREE.ObjectLoader, expects a valid object mesh
+   - `.SVG` — THREE.SVGLoader
+   - `.GIF` — SuperGif, cloned node becomes a CanvasTexture
+
 
 ## rect 
 Properties of DOM element.
