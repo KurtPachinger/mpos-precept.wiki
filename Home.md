@@ -1,6 +1,4 @@
-# mpos
-
-See the welcome or wiki for more information.
+For more abstract information, view the [Welcome](https://github.com/KurtPachinger/mpos-precept#mpos-precept) or [Process Flow](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow).
 
 ## `.fnVar`
 Utility for `tool` to map key in variable scope, and act as an access gateway or filter.
