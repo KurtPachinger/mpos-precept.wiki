@@ -8,7 +8,7 @@ Utility for `tool` to map key in variable scope, and act as an access gateway or
 Initialize scene, containers, and EventListeners. You may provide a `scene`, `camera`, and `renderer`.
 
 ## `.mod`
-   - `add` *( selector, opts )* ::
+   - ###### `add` *( selector, opts )* ::
      Parse HTML tags to depth (including comments) and update `grade`.
        - a `#comment` node which begins `//__THREE__` will `exec()` or use `opts.parse()` if provided
        - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
