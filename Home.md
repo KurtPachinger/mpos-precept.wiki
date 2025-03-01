@@ -8,18 +8,19 @@ Utility for `tool` to map scope, and act as an access gateway.
 Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, renderer}`_** to assist imports as a proxy.
 
 ## `.mod`
+DOM rects to imposter THREE.
    - `add` — [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
    - `precept` — [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
-       - `allow` — `['.mp-allow', …]` Proceed as structural hierarchy
-       - `block` — `['.mp-block', …]` Blacklist unsafe element
-       - `cors` — `['iframe','object', …]` Use CSS3DRenderer if foreign object won't coerce to canvas
-       - `manual` — Minor subset of classes, for user to specify type (`mp-loader, mp-native, mp-poster`)
-       - `native` — `['.mp-native', …]` Interactive media type with frequent usage
-       - `native3d` — `[…]` Stub to relay other 3D scene
+       - `allow` — Proceed as structural hierarchy
+       - `block` — Blacklist unsafe element
+       - `cors` — Use CSS3DRenderer as foreign object won't coerce to canvas
+       - `manual` — Minor subset of classes, for user to specify type 
+       - `native` — Interactive media type with frequent usage
+       - `native3d` — Stub to relay other 3D scene
        - `parse` — Execute comment which begins `//__THREE__`
-       - `poster` — `['.mp-poster', …]` Draw texture atlas
+       - `poster` — Draw texture atlas
        - `tween` — CSS styles to differ, pre/post the frame phase of bubble/capture
-       - `unset` — `['.mp-offscreen']` Quirk or convenience
+       - `unset` — Quirk or convenience
    - `rect` — [State of element grade](#rect), including: index/uv, major/minor, style/bound, transform.
    - `treeDeep` — Traverse element children and `grade` by `precept` match.
    - `treeFlat` — Index elements, wrap non-block, and parse scripts.
@@ -121,15 +122,15 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
 
 ## precept
 Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
-   - `allow` whitelist — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
-   - `block` blacklist — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,track,source,iframe:not([src])`
-   - `native` CSS3DRenderer — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
-   - `poster` texture atlas — `.mp-poster,canvas,img,picture,figcaption,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
-   - `native3d` environment — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
-   - `cors` foreign taint — `iframe,object,.yt`
-   - `unset` quirks — `.mp-offscreen`
-   - `manual` user specified — `.mp-loader,.mp-poster,.mp-native`
-   - `tween` discrete styles to differ — `width,height,border,margin,padding,top,right,bottom,left,position,flex,display,visibility,opacity,mask,filter,mix-blend-mode,background-blend-mode,color,background,font,text-align,float,border-radius,box-shadow,animation,transition`
+   - `allow` — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
+   - `block` — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,track,source,iframe:not([src])`
+   - `native` — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
+   - `poster` — `.mp-poster,canvas,img,picture,figcaption,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
+   - `native3d` — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
+   - `cors` — `iframe,object,.yt`
+   - `unset` — `.mp-offscreen`
+   - `manual` — `.mp-loader,.mp-poster,.mp-native`
+   - `tween` — `width,height,border,margin,padding,top,right,bottom,left,position,flex,display,visibility,opacity,mask,filter,mix-blend-mode,background-blend-mode,color,background,font,text-align,float,border-radius,box-shadow,animation,transition`
 
 Match element `rect.minor` to determine the functional output.
    - `self` — generic
