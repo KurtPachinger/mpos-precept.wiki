@@ -8,7 +8,7 @@ Utility for `tool` to map scope, and act as an access gateway.
 Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, renderer}`_** to assist imports as a proxy.
 
 ## `.mod`
-DOM rects to imposter THREE.
+Imposter DOM rects in THREE
    - `add` — [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
    - `precept` — [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
        - `allow` — Proceed as structural hierarchy
