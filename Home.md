@@ -8,10 +8,8 @@ Utility for `tool` to map scope, and act as an access gateway.
 Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, renderer}`_** to assist imports as a proxy.
 
 ## `.mod`
-   - `add` —
-     [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
-   - `precept` — 
-     [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
+   - `add` — [Traverse HTML nodes](https://github.com/KurtPachinger/mpos-precept/wiki/Process-Flow#precept-grade) and then update `grade`. Remove old objects and create atlas.
+   - `precept` — [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
        - `allow` — `['.mp-allow', …]` Proceed as structural hierarchy
        - `block` — `['.mp-block', …]` Blacklist unsafe element
        - `cors` — `['iframe','object','.yt']` Use CSS3DRenderer if foreign object won't coerce to canvas
@@ -22,7 +20,6 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
        - `poster` — `['.mp-poster', …]` Draw texture atlas
        - `tween` — CSS styles to differ, pre/post the frame phase of bubble/capture
        - `unset` — `['.mp-offscreen']` Quirk or convenience
-
    - `rect` — [State of element grade](#rect), including: index/uv, major/minor, style/bound, transform.
    - `treeDeep` — Traverse element children and `grade` by `precept` match.
    - `treeFlat` — Index elements, wrap non-block, and parse scripts.
@@ -31,32 +28,25 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
 
 ## `.set`
    Methods to grade and transform sets of elements or properties.
-   - `box` — 
-     Create geometry from element type, and update matrix. May lazily call `loader`.
-   - `cache` —
-   - `css` — 
-     Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
-   - `fit` — 
-     Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
-   - `inPolar` — 
-     Return node visibility, to compare with options threshold.
+   - `box` —  Create geometry from element type, and update matrix. May lazily call `loader`.
+   - `cache` — store of objects from loader
+   - `css` —  Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
+   - `fit` —  Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
+   - `inPolar` — Return node visibility, to compare with options threshold.
      |false|true|1|2|3|4|
      |--|--|--|--|--|--|
      |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
-   - `key` —
-   - `loader` — 
-     Pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
-   - `opencv` — 
-     WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
-   - `shader` — 
-     Texture atlas shader for Instanced Mesh
-   - `use` —
+   - `key` — Map `rect.idx` to `rect.major`, primarily for atlas uv iterator and instanced.count
+   - `loader` — Pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
+   - `opencv` — WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
+   - `shader` — Texture atlas shader for Instanced Mesh
+   - `use` — Utility to pass through manual matrix updates
 
 ## `.step`
    - `atlas` —
    - `rate` —
    - `sync` — 
-     Process `queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update (based on `mat` and `obj`).
+     Process `grade queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update.
    - `transform` — *( grade, step, paint )*
 
 ## `.ux`
@@ -126,10 +116,8 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
    - `worker` — **_Worker_**
       Stub to offload jobs.
 
----
 
 # Reference
-
 
 ## precept
 Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
