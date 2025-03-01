@@ -1,5 +1,5 @@
 # mpos
-For more abstract information, view the [Welcome](https://github.com/KurtPachinger/mpos-precept#mpos-precept) or [Process Flow](../Process-Flow).
+For more abstract information, view the [Welcome](https://github.com/KurtPachinger/mpos-precept#mpos-precept) or [Process Flow](Process-Flow).
 
 ## `.fnVar`
 Utility for `tool` to map scope, and act as an access gateway.
