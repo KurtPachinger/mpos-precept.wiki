@@ -33,7 +33,7 @@ Methods to grade and transform sets of elements or properties.
 - `cache` — store of objects from loader
 - `css` — Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
 - `fit` — Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
-- `inPolar` — Return node visibility, to compare with options threshold.
+- `inPolar` — Return node visibility, to compare with options threshold. Opacity < 0.25 is not visible.
    |false|true|1|2|3|4|
    |--|--|--|--|--|--|
    |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
@@ -46,7 +46,7 @@ Methods to grade and transform sets of elements or properties.
 ## `.step`
 - `atlas` — Draw cells of queue from qualified `rect.ux` options.
 - `rate` — Frame phase to [propagate or reduce](Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
-- `sync` — [Process](Process-Flow#sync-frame) `queue` of `rects` within boundary of `time`.
+- `sync` — [Queue of rects](Process-Flow#sync-frame) is updated within time-gated quality.
 - `transform` — Compose `box` and update uv/color. Update raycast `targets` and render.  
 
 ## `.ux`
