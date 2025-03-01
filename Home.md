@@ -12,7 +12,7 @@ Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, 
    - `precept` — [Criteria to filter DOM node](#precept), by matching selector. Traversal further imposes limits upon depth, children, and size.
        - `allow` — `['.mp-allow', …]` Proceed as structural hierarchy
        - `block` — `['.mp-block', …]` Blacklist unsafe element
-       - `cors` — `['iframe','object','.yt']` Use CSS3DRenderer if foreign object won't coerce to canvas
+       - `cors` — `['iframe','object', …]` Use CSS3DRenderer if foreign object won't coerce to canvas
        - `manual` — Minor subset of classes, for user to specify type (`mp-loader, mp-native, mp-poster`)
        - `native` — `['.mp-native', …]` Interactive media type with frequent usage
        - `native3d` — `[…]` Stub to relay other 3D scene
