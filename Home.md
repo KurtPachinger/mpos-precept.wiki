@@ -3,19 +3,19 @@ Welcome to the (_in-progress_) mpos-precept wiki!
 ## `mpos`
 See the welcome or wiki for more information.
 
-## `.fnVar` *( tool, value, opts )*
+## `.fnVar`
 Utility for `tool` to map key in variable scope, and act as an access gateway or filter.
 
-## `.init` *( opts )*
+## `.init`
 Initialize scene, containers, and EventListeners. You may provide a `scene`, `camera`, and `renderer`.
 
 ## `.mod`
-   - ### `add` *( selector, opts )* ::
+   - ### `add`
      Parse HTML tags to depth (including comments) and update `grade`.
        - a `#comment` node which begins `//__THREE__` will `exec()` or use `opts.parse()` if provided
        - an unwrapped `#text` node with siblings (inline) will be wrapped `.mp-poster` to be drawn
 
-   - ### `precept` *{ }* ::
+   - ### `precept`
      Criteria to filter DOM nodes.
        - `allow` -- `['.mp-allow', …]` DOM selectors for depth and hierarchy
        - `block` -- `['.mp-block', …]` DOM selectors to blacklist unsafe elements
@@ -29,57 +29,57 @@ Initialize scene, containers, and EventListeners. You may provide a `scene`, `ca
        - `unset` -- `['.mp-offscreen']` shortcodes to pass `css` quirks
         
 
-   - ### `rect` *class* ::
-   - ### `treeDeep` *( grade, opts )*  ::
-   - ### `treeFlat` *( grade, opts )* ::
-   - ### `treeGrade` *class* ::
-   - ### `treeSort` *( grade )* ::
+   - ### `rect`
+   - ### `treeDeep`
+   - ### `treeFlat`
+   - ### `treeGrade`
+   - ### `treeSort`
 
 ## `.set`
    Methods to grade and transform sets of elements or properties.
-   - ### `box` *( rect, opts )* ::
+   - ### `box`
      Create geometry from element type, and update matrix. May lazily call `loader`.
-   - ### `cache` *( asset, uri, data )* ::
-   - ### `css` *( rect, frame )* ::
+   - ### `cache`
+   - ### `css`
      Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
-   - ### `fit` *( dummy, group, opts )* ::
+   - ### `fit`
      Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
-   - ### `inPolar` *( rect, control )* ::
+   - ### `inPolar`
      Return node visibility, to compare with options threshold.
      |false|true|1|2|3|4|
      |--|--|--|--|--|--|
      |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
-   - ### `key` *( grade, rect )* ::
-   - ### `loader` *( rect, dummy )* ::
+   - ### `key`
+   - ### `loader`
      Pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
-   - ### `opencv` *( image, group, dummy )* ::
+   - ### `opencv`
      WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
-   - ### `shader` *( canvas, texStep, mat_shader )* ::
+   - ### `shader`
      Texture atlas shader for Instanced Mesh
-   - ### `use` *( object, update )* ::
+   - ### `use`
 
 ## `.step`
-   - ### `atlas` *( grade, step )* ::
-   - ### `rate` *( grade, step )* ::
-   - ### `sync` *( grade, pointer )* ::
+   - ### `atlas`
+   - ### `rate`
+   - ### `sync`
      Process `queue` (for `atlas` or `other`), which passes `box` a `rect` to add or update (based on `mat` and `obj`).
-   - ### `transform` *( grade, step, paint )* ::
+   - ### `transform`
 
 ## `.ux`
    User-experience utilities.
-   - ### `event` *( e )* ::
+   - ### `event`
      Handle mouse events, with `raycast` metadata
-   - ### `events` *{ pointer, raycaster, synthetic, target }* ::
+   - ### `events`
      Current element meta from `raycast`, use by `event` MouseEvent
-   - ### `observer` *IntersectionObserver* ::
+   - ### `observer`
      IntersectionObserver will `update` elements which exceed `inPolar` threshold
-   - ### `raycast` *( e )* ::
+   - ### `raycast`
      Instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
-   - ### `reflow` *( e )* ::
+   - ### `reflow`
      Lazily enqueue `update`, from `event` such as resize or scroll
-   - ### `render` *( gate )* ::
+   - ### `render`
      Tick a step
-   - ### `timers` *{ reflow: [], delay: [], clear(key) }* ::
+   - ### `timers`
      value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
 
 ## `.var`
