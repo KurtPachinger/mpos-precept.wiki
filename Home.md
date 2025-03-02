@@ -156,7 +156,7 @@ Properties of DOM element.
 * `css` — `{ transform, degree, radian, scale, style: CSSStyleDeclaration, tween: {} }`
 * `el` — DOM element
 * `frame` — last update from `timer`, prevents duplicate transforms
-* `idx` — index of DOM element
+* `idx` — index of DOM element, referenced via `data-idx` or `userData.idx`
 * `idxMip` — index of atlas
 * `idxMip2` — index of atlas @2x
 * `inPolar` — view threshold of element `bound`
