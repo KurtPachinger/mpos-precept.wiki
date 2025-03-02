@@ -120,3 +120,34 @@ state rate {
 }
 
 ```
+
+## Sync Major
+Rect phase of precept traversal.
+
+```mermaid
+
+---
+title: Element
+---
+erDiagram
+    RECT-MAJOR |o..o| TIME : atlas
+    TIME }o..o| DIFFS : contains
+    DIFFS }o--o| HTML-TO-IMAGE : contains
+    RECT-MAJOR |o--o| LOADER : other
+    LOADER {
+      File OpenCV
+      GIF gifuct-js
+      MP4 VideoLoader
+      JSON JSONLoader
+    }
+    TIME {
+      Gate start
+      Boundary division
+      Ramp subdivisions
+    }
+    DIFFS {
+      matrix transforms
+      pseudo phase
+      tween style
+    }
+```
