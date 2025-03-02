@@ -44,7 +44,7 @@ Methods to grade and transform sets of elements or properties.
 - `use` — Utility to pass through manual matrix updates
 
 ## `.step`
-- `atlas` — Draw cells of qualified `rect.ux` options.
+- `atlas` — Draw cells of qualified `rect.ux` options using [html-to-image](https://github.com/bubkoo/html-to-image).
 - `rate` — Frame phase to [propagate or reduce](Process-Flow#sync-phase) `rect.ux` state from `css`, `inPolar`, and `differs`.
 - `sync` — [Queue of rects](Process-Flow#sync-frame) is updated within time-gated quality.
 - `transform` — Compose `box` and update uv/color. Update raycast `targets` and render.  
@@ -124,7 +124,7 @@ Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|p
 - `WEBM|MP4|OGV` — THREE.VideoTexture
 - `.JSON` — THREE.ObjectLoader expects valid mesh
 - `.SVG` — THREE.SVGLoader with minimal divisions
-- `.GIF` — frames from `gifuct` are pre-rendered and `imageData` is freed
+- `.GIF` — frames from [gifuct](https://github.com/matt-way/gifuct-js) are pre-rendered and `imageData` is freed
 
 ## grade
 Accumulate process data.
