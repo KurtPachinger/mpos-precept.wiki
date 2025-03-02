@@ -130,9 +130,9 @@ Traverse rects via precept for major.
 title: Element
 ---
 erDiagram
-    RECT-MAJOR |o..o| TIME : atlas
+    RECT-MAJOR |o--o| TIME : atlas
     TIME }o..o| DIFFS : ux
-    DIFFS }o--o| HTML-TO-IMAGE : ux
+    DIFFS }o..o| HTML-TO-IMAGE : ux
     RECT-MAJOR |o--o| LOADER : other
     LOADER {
       File OpenCV
