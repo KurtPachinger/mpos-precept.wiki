@@ -29,7 +29,7 @@ Imposter DOM rects in THREE
 
 ## `.set`
 Methods to grade and transform sets of elements or properties.
-- `box` — Create geometry from element type, and update matrix. May lazily call `loader`.
+- `box` — [Create geometry from element type, and update matrix](Process-Flow#sync-box). May lazily call `loader`.
 - `cache` — store of objects from loader
 - `css` — Accumulate styles and transforms from synthetic bubble/capture phase. Reduce the difference from precepts.
 - `fit` — Contain AABB output of `Loader` groups, and provide a callback for other detached chores.
