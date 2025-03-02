@@ -5,7 +5,7 @@ For more abstract information, view the [Welcome](https://github.com/KurtPaching
 Utility for `tool` to map scope, and act as an access gateway.
 
 ## `.init`
-Initialize scene, containers, and EventListeners. Accepts a **_`{scene, camera, renderer}`_** to assist imports as a proxy.
+Initialize scene, containers, and EventListeners. Accepts a `{scene, camera, renderer}` to assist imports as a proxy.
 
 ## `.mod`
 Imposter DOM rects in THREE
