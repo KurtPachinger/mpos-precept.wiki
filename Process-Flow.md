@@ -121,8 +121,8 @@ state rate {
 
 ```
 
-## Sync Rect
-Traversal of precept and major box phase.
+## Sync Box
+Traverse rects via precept for major.
 
 ```mermaid
 
