@@ -52,12 +52,12 @@ Methods to grade and transform sets of elements or properties.
 ## `.ux`
 User-experience utilities.
 - `event` — Handle mouse events, with `raycast` metadata
-- `events` — Current element meta from `raycast`, use by `event` MouseEvent
+- `events` — `{ target[], synthetic{}, raycaster, pointer }` Current element meta from `raycast`, use by `event` MouseEvent
 - `observer` — IntersectionObserver will `update` elements which exceed `inPolar` threshold
 - `raycast` — Instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
 - `reflow` — Lazily enqueue `update`, from `event` such as resize or scroll
-- `render` — Tick a step
-- `timers` — Value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
+- `render` — update matrixWorld, update time sync
+- `timers` — `{reflow[], delay[], clear(key)}` Value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
 
 ## `.var`
 Variables commonly referenced.
@@ -78,7 +78,12 @@ Variables commonly referenced.
 - `rendererCSS` — THREE.CSS3DRenderer for `rect.mat` if (native, other...)
 - `reset` — *`{ margin, transform, imageRendering }`* reset class for `html-to-image`
 - `scene` — THREE.Scene
-- `time` *{ }* —
+- `time` —
+  - `sFence` — THREE.Clock
+  - `sFenceDelta` — elapsed time
+  - `sFenceFPS` — target framerate (1/60)
+  - `sFenceFPS_slice` — `{boundary, gate, ramp, quota}` meta from time/frame
+  - `slice` — utility to report time loss/fuzz
 - `tool` *{ }* —
   - `avg` —
   - `chain` —
