@@ -146,15 +146,20 @@ Accumulate process data.
 
 ## rect 
 Properties of DOM element.
-* `atlas` -- FIFO index for InstancedMesh shader
-* `bound` -- DomRect with `client:{w,h}` updated from `css` to compare for `ux` change
-* `css` -- `{ degree, radian, scale, style: CSSStyleDeclaration, transform }`
-* `el` -- DOM element
-* `frame` -- last update from `timer`, prevents duplicate transforms
-* `inPolar` -- view threshold of element
-* `mat` -- fine label, derived from precept lists and manual classes
-* `r_` -- coarse label, may be `atlas` or `other`, largely derived from `mat`
-* `ux` -- `{ i, o, u }` priority hint from (in) element type, (out+in) css state including pseudo, (update css/box/both) frame differs
-* `x` -- atlas x%/100
-* `y` -- atlas y%/100
-* `z` -- z-Index if set
+* `bound` — DomRect to differ in `css` and update in `box`
+* `css` — `{ degree, radian, scale, style: CSSStyleDeclaration, transform, tween: {} }`
+* `el` — DOM element
+* `frame` — last update from `timer`, prevents duplicate transforms
+* `idx` — index of DOM element
+* `idxMip` — index of atlas
+* `idxMip2` — index of atlas @2x
+* `inPolar` — view threshold of element `bound`
+* `major` — coarse label, may be `atlas` or `other`
+* `minor` — fine label, derived from `precept` lists and manual classes
+* `ux` — `{ i, o, u }` priority hints from (in) explicit type, (out+in) implicit state, (update phase) frame differs
+* `w` — uv scale
+* `wX` — uv x %
+* `wY` — uv -y %
+* `x` — ctx x
+* `y` — ctx y
+* `z` — z-Index depth
