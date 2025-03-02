@@ -123,31 +123,36 @@ Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|p
 
 ## grade
 Accumulate process data.
-* `atlas` -- count of `mat` type `poster`, and coerced ux which is traditionally `native`
-* `canvas` -- global canvas
-* `cells` -- sqrt of half `maxEls`
-* `el` -- selector
-* `group` -- THREE.Group for current selector
-* `inPolar` -- count of elements at or above view threshold
-* `index` -- count invocations of program
-* `instanced` -- THREE.InstancedMesh
+- `atlas` — texture atlas used, unless major other
+- `batch` — count invocations of program
+- `capture` — sync pseudo
+- `depth` — limit of initial add, for relative slot add/compare
+- `el` — selector HTMLElement
+- `elsMax` — selector descendant elements
+- `elsMin` — elements with rects major
+- `group` — selector THREE.Group
+- `inPolar` — sync view threshold
+- `major` — `{ atlas, other, queue, text }` subsets
+- `rects` — Map `data-idx` to element meta
+- `wait` — `true|Infinity` when busy
+
+Atlas
+- `cMap` — 
+- `cMap2` — 
+- `` — 
+- `` — 
+- `` — 
+- `` — 
+- `` — 
+
 * `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
-* `maxEls` -- count of all selector children
-* `maxRes` -- `cells * minRes` or `16_384`
-* `minEls` -- count of elements added, affected by `inPolar` and user events
-* `minRes` -- pow ( `fov` / `fov.max` ) * 128
-* `osc` -- OffscreenCanvas
-* `r_` -- `{ queue, atlas, other }` subset of `rect` elements
 * `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
-* `rects` -- reference element meta by `data-idx`
-* `scroll` -- ~~`{ x, y }`~~
-* `txt` -- array of #text nodes that were wrapped
-* `wait` -- true when update is busy
+
 
 ## rect 
 Properties of DOM element.
 * `bound` — DomRect to differ in `css` and update in `box`
-* `css` — `{ degree, radian, scale, style: CSSStyleDeclaration, transform, tween: {} }`
+* `css` — `{ transform, degree, radian, scale, style: CSSStyleDeclaration, tween: {} }`
 * `el` — DOM element
 * `frame` — last update from `timer`, prevents duplicate transforms
 * `idx` — index of DOM element
