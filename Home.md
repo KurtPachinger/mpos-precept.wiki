@@ -127,7 +127,7 @@ Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|p
 - `.GIF` — frames from [gifuct](https://github.com/matt-way/gifuct-js) are pre-rendered and `imageData` is freed
 
 ## grade
-Attributes of Hierarchy Traversal.
+Attributes of hierarchy traversal.
 - `atlas` — texture atlas used, unless major other
   - `cMap` — cell pixels
   - `cMap2` — cell pixels @2x
@@ -156,7 +156,7 @@ Attributes of Hierarchy Traversal.
 
 
 ## rect 
-Attributes of Element.
+Attributes of element.
 * `bound` — DomRect to differ in `css` and update in `box`
 * `css` — `{ transform, degree, radian, scale, style: CSSStyleDeclaration, tween: {} }`
 * `el` — DOM element
