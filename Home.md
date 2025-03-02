@@ -39,7 +39,7 @@ Methods to grade and transform sets of elements or properties.
    |empty, control !CONTAINS|control CONTAINS|not empty|tag|visible|in viewport|
 - `key` — Map `rect.idx` to `rect.major`, primarily for atlas uv iterator and instanced.count
 - `loader` — Pass data to THREE.FileLoader, THREE.SVGLoader, OpenCV...
-- `opencv` — WASM Module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
+- `opencv` — WASM module to image process (kmeans > inrange > contours) and create THREE.ShapeGeometry
 - `shader` — Texture atlas shader for Instanced Mesh
 - `use` — Utility to pass through manual matrix updates
 
