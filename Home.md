@@ -61,40 +61,40 @@ User-experience utilities.
 
 ## `.var`
 Variables commonly referenced.
-- `batch` —
-- `cache` —
+- `batch` — unique increment of `grade`
+- `cache` — store `loader` responses for reuse
 - `camera` — THREE.PerspectiveCamera
 - `caret` — Location of raycast element on `atlas` and visibility in regard to `inPolar`
 - `controls` — THREE.MapControls
-- `fov` — *{ basis, dpr, width, height, z }* Viewport, offset, and baseline relative unit
+- `fov` — `{ basis, dpr, width, height, z }` Viewport, offset, and baseline relative unit
 - `geo` — THREE.BoxGeometry
-- `grade` — *class { atlas, group, rects, wait…}* Current accumulation of DOM selector's output
+- `grade` — `class { atlas, group, rects, wait…}` Current accumulation of DOM selector's output
 - `mat` —THREE.MeshBasicMaterial for sides, cloned for front
 - `mat_line` — THREE.MeshBasicMaterial for back
 - `mat_shader` — THREE.RawShaderMaterial for texture atlas
 - `mat_shape` — THREE.MeshBasicMaterial for OpenCV contours
-- `opt` — *{ arc, custom, delay, depth, inPolar, selector, update() }* options for `dat.GUI`
+- `opt` — `{ arc, custom, delay, depth, inPolar, selector, update() }` options for `dat.GUI`
 - `renderer` — THREE.WebGLRenderer for `rect.mat` if (poster, atlas...)
 - `rendererCSS` — THREE.CSS3DRenderer for `rect.mat` if (native, other...)
-- `reset` — *`{ margin, transform, imageRendering }`* reset class for `html-to-image`
+- `reset` — `{ margin, transform, imageRendering }` reset class for `html-to-image`
 - `scene` — THREE.Scene
 - `time` —
   - `sFence` — THREE.Clock
   - `sFenceDelta` — elapsed time
   - `sFenceFPS` — target framerate (1/60)
-  - `sFenceFPS_slice` — `{boundary, gate, ramp, quota}` meta from time/frame
+  - `sFenceFPS_slice` — `{ boundary, gate, ramp, quota }` meta from time/frame
   - `slice` — utility to report time loss/fuzz
 - `tool` *{ }* —
-  - `avg` —
-  - `chain` —
-  - `diffs` —
-  - `dpr` —
-  - `find` —
-  - `march` —
+  - `avg` — accumulate average
+  - `chain` — helper of nested elements
+  - `diffs` — `{ rect, matrix, tween, flow, pseudo }` test element attributes for variation
+  - `dpr` — distance to group/origin
+  - `find` — get `rect` by `idx`
+  - `march` — get element depth
   - `old` — dispose of THREE.Group, reset `data-idx`, release listeners
-  - `pyr` — **_( width, height, thumb )_** returns dimensions scaled to thumb
-  - `resort` —
-  - `source` — **_( el, url, attr )_** sets source of object to fetch offscreen
+  - `pyr` — `( width, height, thumb )` returns dimensions scaled to thumb
+  - `resort` — convert Map to Array
+  - `source` — `( el, url, attr )` sets source of object to fetch offscreen
 - `worker` — **_Worker_** Stub to offload jobs.
 
 
@@ -102,15 +102,15 @@ Variables commonly referenced.
 
 ## precept
 Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
-- `allow` — `.mp-allow,div,main,section,article,nav,header,footer,aside,tbody,tr,th,td,li,ul,ol,menu,figure,address`
-- `block` — `.mp-block,canvas[data-engine~='three.js'],head,style,script,link,meta,applet,param,map,br,wbr,template,track,source,iframe:not([src])`
-- `native` — `.mp-native,a,canvas,iframe,frame,object,embed,svg,table,details,form,label,button,input,select,textarea,output,dialog,video,audio[controls]`
-- `poster` — `.mp-poster,canvas,img,picture,figcaption,h1,h2,h3,h4,h5,h6,p,ul,ol,li,th,td,summary,caption,dt,dd,code,span,root`
-- `native3d` — `model-viewer,a-scene,babylon,three-d-viewer,#stl_cont,#root,.sketchfab-embed-wrapper,StandardReality`
-- `cors` — `iframe,object,.yt`
+- `allow` — `.mp-allow, div, main, section, article, nav, header, footer, aside, tbody, tr, th, td, li, ul, ol, menu, figure, address`
+- `block` — `.mp-block, canvas[data-engine~='three.js'], head, style, script, link, meta, applet, param, map, br, wbr, template, track, source, iframe:not([src])`
+- `native` — `.mp-native, a, canvas, iframe, frame, object, embed, svg, table, details, form, label, button, input, select, textarea, output, dialog, video, audio[controls]`
+- `poster` — `.mp-poster, canvas, img, picture, figcaption, h1, h2, h3, h4, h5, h6, p, ul, ol, li, th, td, summary, caption, dt, dd, code, span, root`
+- `native3d` — `model-viewer, a-scene, babylon, three-d-viewer, #stl_cont, #root, .sketchfab-embed-wrapper, StandardReality`
+- `cors` — `iframe, object, .yt`
 - `unset` — `.mp-offscreen`
-- `manual` — `.mp-loader,.mp-poster,.mp-native`
-- `tween` — `width,height,border,margin,padding,top,right,bottom,left,position,flex,display,visibility,opacity,mask,filter,mix-blend-mode,background-blend-mode,color,background,font,text-align,float,border-radius,box-shadow,animation,transition`
+- `manual` — `.mp-loader, .mp-poster, .mp-native`
+- `tween` — `width, height, border, margin, padding, top, right, bottom, left, position, flex, display, visibility, opacity, mask, filter, mix-blend-mode, background-blend-mode, color, background, font, text-align, float, border-radius, box-shadow, animation, transition`
 
 Match element `rect.minor` to determine the functional output.
 - `self` — generic
