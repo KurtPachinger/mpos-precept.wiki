@@ -167,7 +167,10 @@ Attributes of element.
 * `inPolar` — view threshold of element `bound`
 * `major` — coarse label, may be `atlas` or `other`
 * `minor` — fine label, derived from `precept` lists and manual classes
-* `ux` — `{ i, o, u }` priority hints from (in) explicit type, (out+in) implicit state, (update phase) frame differs
+* `ux` — priority hints, used to reduce queue
+  - `i` — in: explicit type 
+  - `o` — out + in: implicit state 
+  - `u` — update phase: frame differs `matrix, pseudo, tween...`
 * `w` — uv scale
 * `wX` — uv x %
 * `wY` — uv -y %
