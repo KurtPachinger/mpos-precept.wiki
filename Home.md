@@ -124,6 +124,19 @@ Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|p
 ## grade
 Accumulate process data.
 - `atlas` — texture atlas used, unless major other
+  - `cMap` — cell pixels
+  - `cMap2` — cell pixels @2x
+  - `canvas` — shader
+  - `cellMip` — cells
+  - `cellMip2` — cells @2x span
+  - `ctx` — shader context
+  - `fontEmbedCSS` — 
+  - `idxMip` — cell index 
+  - `idxMip2` — cell index @2x
+  - `instanced` — InstancedMesh
+  - `keyTest` — `{ x, y, alpha }` coordinate for generic structural element (self, child)
+  - `size` — shader dimensions
+  - `uvOffset` — InstancedBufferAttribute
 - `batch` — count invocations of program
 - `capture` — sync pseudo
 - `depth` — limit of initial add, for relative slot add/compare
@@ -135,18 +148,6 @@ Accumulate process data.
 - `major` — `{ atlas, other, queue, text }` subsets
 - `rects` — Map `data-idx` to element meta
 - `wait` — `true|Infinity` when busy
-
-Atlas
-- `cMap` — 
-- `cMap2` — 
-- `` — 
-- `` — 
-- `` — 
-- `` — 
-- `` — 
-
-* `key` -- `{ x, y }` atlas coordinate for empty rect (self, child)
-* `ray` -- update maps a `rect` data-idx to the `instanceId` for user events
 
 
 ## rect 
