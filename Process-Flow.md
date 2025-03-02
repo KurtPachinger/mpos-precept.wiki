@@ -87,7 +87,7 @@ state transforms{
 transforms --> [*]
 transforms --> render
 
-note left of rate :phase bubble/capture of pseudo states
+note left of rate :phase capture/bubble of pseudo states
 
 [*] --> sync
 
