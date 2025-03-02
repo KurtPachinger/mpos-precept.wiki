@@ -78,13 +78,13 @@ Variables commonly referenced.
 - `rendererCSS` — THREE.CSS3DRenderer for `rect.mat` if (native, other...)
 - `reset` — `{ margin, transform, imageRendering }` reset class for `html-to-image`
 - `scene` — THREE.Scene
-- `time` —
+- `time` — FPS boundary
   - `sFence` — THREE.Clock
   - `sFenceDelta` — elapsed time
   - `sFenceFPS` — target framerate (1/60)
   - `sFenceFPS_slice` — `{ boundary, gate, ramp, quota }` meta from time/frame
   - `slice` — utility to report time loss/fuzz
-- `tool` *{ }* —
+- `tool` — common utilities, some available as `fnVar`
   - `avg` — accumulate average
   - `chain` — helper of nested elements
   - `diffs` — `{ rect, matrix, tween, flow, pseudo }` test element attributes for variation
