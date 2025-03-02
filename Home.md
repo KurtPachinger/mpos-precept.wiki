@@ -57,7 +57,7 @@ User-experience utilities.
 - `raycast` — Instanced `atlas` layer maps to `data-idx` of element/rect, and updates carot
 - `reflow` — Lazily enqueue `update`, from `event` such as resize or scroll
 - `render` — update matrixWorld, update time sync
-- `timers` — `{reflow[], delay[], clear(key)}` Value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
+- `timers` — `{ reflow[], delay[], clear(key) }` Value `-1` clears timer, `0` draws frame, `1+` draws frames each time   
 
 ## `.var`
 Variables commonly referenced.
