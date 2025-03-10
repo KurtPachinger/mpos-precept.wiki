@@ -136,7 +136,7 @@ Attributes of hierarchy traversal.
   - `instanced` — InstancedMesh
   - `keyTest` — `{ x, y, alpha }` coordinate for generic structural element (self, child)
   - `size` — shader dimensions
-  - `uv` — `[x.x]: {idx, span, area, map, xColumn}` allocate cell range for mip scale [x.x]
+  - `uv` — `[x.x]: {idx, span, area, map, xColumn}` allocate cell range for mip scale
   - `uvOffset` — InstancedBufferAttribute
 - `batch` — count invocations of program
 - `capture` — sync pseudo
