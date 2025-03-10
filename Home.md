@@ -110,7 +110,7 @@ Match element `rect.major` via a hierarchy of semantics as `atlas/other`.
 - `cors` — `iframe, object, .yt`
 - `unset` — `.mp-offscreen`
 - `manual` — `.mp-loader, .mp-poster, .mp-native`
-- `tween` — `width, height, border, margin, padding, top, right, bottom, left, position, flex, display, visibility, opacity, mask, filter, mix-blend-mode, background-blend-mode, color, background, font, text-align, float, border-radius, box-shadow, animation, transition`
+- `tween` — `width, height, border, margin, padding, top, right, bottom, left, position, flex, display, visibility, opacity, mask, filter, mix-blend-mode, background-blend-mode, color, background, font, align-content, stretch, float, border-radius, box-shadow, animation, transition`
 
 Match element `rect.minor` to determine the functional output.
 - `self` — generic
@@ -129,18 +129,14 @@ Match `loader` adds objects from `uri/mime` that filter `json|svg|gif|jpg|jpeg|p
 ## grade
 Attributes of hierarchy traversal.
 - `atlas` — texture atlas used, unless major other
-  - `cMap` — cell pixels
-  - `cMap2` — cell pixels @2x
   - `canvas` — shader
-  - `cellMip` — cells
-  - `cellMip2` — cells @2x span
+  - `cells` — cells @1x
   - `ctx` — shader context
   - `fontEmbedCSS` — 
-  - `idxMip` — cell index 
-  - `idxMip2` — cell index @2x
   - `instanced` — InstancedMesh
   - `keyTest` — `{ x, y, alpha }` coordinate for generic structural element (self, child)
   - `size` — shader dimensions
+  - `uv` — `[x.x]: {idx, span, area, map, xColumn}` allocate cell range for mip scale [x.x]
   - `uvOffset` — InstancedBufferAttribute
 - `batch` — count invocations of program
 - `capture` — sync pseudo
@@ -162,18 +158,20 @@ Attributes of element.
 * `el` — DOM element
 * `frame` — last update from `timer`, prevents duplicate transforms
 * `idx` — index of DOM element, referenced via `data-idx` or `userData.idx`
-* `idxMip` — index of atlas
-* `idxMip2` — index of atlas @2x
 * `inPolar` — view threshold of element `bound`
 * `major` — coarse label, may be `atlas` or `other`
 * `minor` — fine label, derived from `precept` lists and manual classes
+* `uv` — cell coordinates and scaling
+  * `idx` — index @1x
+  * `idxMip` — index @xx
+  * `mip` — a bin of area range, if availabile
+  * `w` — uv scale
+  * `wX` — uv x %
+  * `wY` — uv -y %
+  * `x` — ctx x
+  * `y` — ctx y
 * `ux` — priority hints, used to reduce queue
   - `i` — in: explicit type 
   - `o` — out + in: implicit state 
   - `u` — update phase: frame differs `matrix, pseudo, tween...`
-* `w` — uv scale
-* `wX` — uv x %
-* `wY` — uv -y %
-* `x` — ctx x
-* `y` — ctx y
 * `z` — z-Index depth
