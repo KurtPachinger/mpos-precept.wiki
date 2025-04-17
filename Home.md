@@ -62,7 +62,7 @@ User-experience utilities.
 ## `.var`
 Variables commonly referenced.
 - `batch` — unique increment of `grade`
-- `cache` — store `loader` responses for reuse
+- `cache` — store `loader` responses for reuse, and store `onBeforeRender` methods from inline code
 - `camera` — THREE.PerspectiveCamera
 - `caret` — Location of raycast element on `atlas` and visibility in regard to `inPolar`
 - `controls` — THREE.MapControls
