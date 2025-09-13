@@ -1,6 +1,6 @@
 
 ## Precept Grade
-DOM hierarchy is matched against lists of elements.
+DOM hierarchy is matched against [lists of elements](https://github.com/KurtPachinger/mpos-precept/wiki#precept).
 
 ```mermaid
 flowchart LR
