@@ -1,5 +1,5 @@
 # mpos
-For more abstract information, view the [Welcome](../) or [Process Flow](Process-Flow).
+For more abstract information, view the [Welcome](../#mpos-precept) or [Process Flow](Process-Flow).
 
 ```js
 import * as MP from "./mpos.js";
