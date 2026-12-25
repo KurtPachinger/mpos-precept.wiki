@@ -125,10 +125,6 @@ state rate {
 Traverse rects via precept for major.
 
 ```mermaid
-
----
-title: Element
----
 erDiagram
     RECT-MAJOR |o--o| TIME : atlas
     TIME }o..o| DIFFS : ux
